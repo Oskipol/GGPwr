@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY GGPwr.Api/GGPwr.Api.csproj GGPwr.Api/
 RUN dotnet restore GGPwr.Api/GGPwr.Api.csproj
