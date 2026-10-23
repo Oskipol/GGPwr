@@ -1,0 +1,6 @@
+@GGPwr.Api_HostAddress = http://localhost:5042
+
+GET {{GGPwr.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
