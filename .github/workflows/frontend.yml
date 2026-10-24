@@ -31,4 +31,10 @@ jobs:
           cache-from: type=gha,scope=web
           cache-to: type=gha,mode=max,scope=web
       - name: Deploy na Dokploy
-        run: curl -fsS -X POST "${{ github.ref_name == 'main' && secrets.DOCKPLOY_WEBHOOK_WEB || secrets.DOCKPLOY_WEBHOOK_WEB_DEV }}"
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+          URL: ${{ github.ref_name == 'main' && secrets.DOCKPLOY_WEBHOOK_WEB || secrets.DOCKPLOY_WEBHOOK_WEB_DEV }}
+        run: |
+          jq -n --arg m "$MSG" --arg id "$GITHUB_SHA" '{head_commit: {message: $m, id: $id}}' |
+          curl -fsS -X POST "$URL" \
+            -H "Content-Type: application/json" -H "X-GitHub-Event: push" -d @-
