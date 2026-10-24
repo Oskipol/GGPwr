@@ -31,4 +31,4 @@ jobs:
           cache-from: type=gha,scope=api
           cache-to: type=gha,mode=max,scope=api
       - name: Deploy na Dokploy
-        run: curl -fsS -X POST "${{ github.ref_name == 'main' && secrets.DOKPLOY_WEBHOOK_API || secrets.DOKPLOY_WEBHOOK_API_DEV }}"
+        run: curl -fsS -X POST "${{ github.ref_name == 'main' && secrets.DOCKPLOY_WEBHOOK_API || secrets.DOCKPLOY_WEBHOOK_API_DEV }}"
