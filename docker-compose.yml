@@ -3,10 +3,15 @@ services:
     image: postgres:17
     container_name: ggpwr-db
     environment:
-      POSTGRES_DB: ggpwr
-      POSTGRES_USER: ggpwr
-      POSTGRES_PASSWORD: ggpwr
-    ports: ["5432:5432"]
+      POSTGRES_DB: GGPwr
+      POSTGRES_USER: GGPwr
+      POSTGRES_PASSWORD: GGPwr
+    ports: ['5432:5432']
     volumes: [pgdata:/var/lib/postgresql/data]
+  adminer:
+    image: adminer
+    ports: ['8081:8080']
+    depends_on:
+      - db
 volumes:
   pgdata:

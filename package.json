@@ -1,0 +1,33 @@
+{
+  "name": "gg-pwr",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Oskipol/GGPwr.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Oskipol/GGPwr/issues"
+  },
+  "homepage": "https://github.com/Oskipol/GGPwr#readme",
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
+    "prettier": "^3.9.10"
+  },
+  "lint-staged": {
+    "frontend/**/*.{ts,html,scss,css,json}": "prettier --write",
+    "*.{md,yml,yaml}": "prettier --write",
+    "backend/**/*.cs": "dotnet format whitespace backend/GGPwr.Api --folder --include"
+  }
+}
