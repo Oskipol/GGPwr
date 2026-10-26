@@ -109,6 +109,7 @@ public class AppDbContext : DbContext
             e.HasIndex(m => new { m.PostId, m.CreatedAt });
             e.HasIndex(m => new { m.ReceiverId, m.ReadAt });
             e.ToTable(t => t.HasCheckConstraint("ck_messages_not_self", "sender_id <> receiver_id"));
+
         });
     }
 }
