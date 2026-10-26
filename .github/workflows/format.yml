@@ -21,4 +21,4 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - run: dotnet format backend/GGPwr.Api/GGPwr.Api.csproj --verify-no-changes
+      - run: dotnet format backend/GGPwr.Api/GGPwr.Api.csproj --folder --verify-no-changes
