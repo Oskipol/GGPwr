@@ -15,7 +15,25 @@
 \usepackage{microtype}
 \usepackage{varwidth}
 \usepackage{multicol}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
 
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  numbers=none,
+  xleftmargin=0pt,
+  framexleftmargin=0pt,
+  breaklines=true,
+  breakindent=0pt,
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space},
+  aboveskip=4pt,
+  belowskip=2pt
+}
 
 \title{
     \begin{center}
@@ -99,8 +117,252 @@ w celu ułatwienia wymianą grup zajęciowych między studentami.
     \item Wsparcie prowadzących: Standaryzowane zgłszenia, ograniczają spam i chaos w mailach.
 \end{enumerate}
 
+\subsection*{Informacje technologiczne}
+\begin{enumerate}[itemsep=3pt, parsep=0pt]
+    \item Typ aplikacji: Web
+    \item Typ bazy danych: PostgreSQL
+    \item Technologie frontend: Angular, Tailwind, Typescript
+    \item Technologie backend: .Net, Dockploy, Sentry 
+\end{enumerate}
+\subsection*{Baza danych, tabele, relacje}
+Diagram ERD można znaleźć \href{run:fig/diagram_erd.pdf}{TUTAJ}
+\subsubsection*{Opis encji (tabel)}
+
+Każda tabela w bazie danych pełni określoną funkcję biznesową:
+
+\begin{itemize}[itemsep=3pt, parsep=0pt]
+    \item \textbf{\texttt{courses}}: Przechowuje podstawowe informacje o przedmiotach akademickich, takie jak unikalny kod przedmiotu, nazwa, wydział oraz semestr.
+    \item \textbf{\texttt{users}}: Zawiera dane użytkowników (studentów) systemu, w tym dane logowania, zabezpieczenia MFA, role oraz dane osobowe.
+    \item \textbf{\texttt{class\_groups}}: Przechowuje szczegółowe informacje o konkretnych grupach zajęciowych, ich harmonogramie (dzień tygodnia, godziny), sali oraz danych prowadzącego.
+    \item \textbf{\texttt{enrollments}}: Tabela asocjacyjna łącząca użytkowników z grupami zajęciowymi, w których faktycznie uczestniczą (odzwierciedla zapisy).
+    \item \textbf{\texttt{posts}}: Reprezentuje ogłoszenia tworzone przez użytkowników, którzy oferują oddanie lub wymianę konkretnej grupy zajęciowej.
+    \item \textbf{\texttt{post\_target\_groups}}: Tabela łącząca ogłoszenia z docelowymi grupami, na które autor ogłoszenia chciałby się zamienić (realizacja relacji wiele-do-wielu).
+    \item \textbf{\texttt{exchanges}}: Służy do śledzenia transakcji i procesów wymiany między użytkownikami na podstawie ogłoszeń, uwzględniając statusy oraz terminy decyzyjne.
+    \item \textbf{\texttt{messages}}: Obsługuje wewnętrzny system wiadomości (czat) powiązany z konkretnymi ogłoszeniami, umożliwiając komunikację między użytkownikami.
+\end{itemize}
+
+
+\section{Transakcje}
+ 
+Poniżej przedstawiono cztery najważniejsze transakcje aplikacji oraz trzy
+zapytania zaawansowane. Operacje zmieniające kilka tabel są wykonywane
+w~jednej transakcji (\texttt{BEGIN \dots{} COMMIT}), więc błąd w~dowolnym
+kroku wycofuje wszystkie zmiany. Liczby w~zapytaniach to przykładowe
+identyfikatory --- w~aplikacji podstawia je backend.
+ 
+\paragraph{T1. Rejestracja użytkownika.}
+Nowe konto dostaje domyślną rolę Student. Po kliknięciu linku z~e-maila
+backend zapisuje datę potwierdzenia adresu.
+ 
+\begin{lstlisting}[caption={T1. Rejestracja użytkownika},label={lst:t1}]
+INSERT INTO users (email, password_hash,
+  first_name, last_name, student_number)
+VALUES ('280010@student.pwr.edu.pl',
+  '$argon2id$...', 'Piotr', 'Nowicki',
+  '280010');
+ 
+UPDATE users
+SET email_verified_at = now()
+WHERE email = '280010@student.pwr.edu.pl';
+\end{lstlisting}
+ 
+\paragraph{T2. Dodanie ogłoszenia.}
+Przed zapisem backend sprawdza, czy autor jest zapisany do oferowanej grupy
+i~czy nie ma już 3 aktywnych ogłoszeń. Ogłoszenie i~jego grupy docelowe są
+zapisywane w~jednej transakcji.
+ 
+\begin{lstlisting}[caption={T2. Dodanie ogłoszenia},label={lst:t2}]
+BEGIN;
+ 
+INSERT INTO posts (author_id,
+  offered_group_id, description, expires_at)
+VALUES (1, 3, 'Wtorek rano mi nie pasuje',
+  now() + INTERVAL '14 days')
+RETURNING id;
+ 
+INSERT INTO post_target_groups
+  (post_id, class_group_id)
+VALUES (1, 1), (1, 2);
+ 
+COMMIT;
+\end{lstlisting}
+ 
+\paragraph{T3. Wysłanie i odczytanie wiadomości.}
+Wiadomość trafia do bazy, a~SignalR dostarcza ją odbiorcy na żywo. Otwarcie
+rozmowy oznacza wiadomości jako przeczytane.
+ 
+\begin{lstlisting}[caption={T3. Wysłanie i odczytanie wiadomości},label={lst:t3}]
+INSERT INTO messages
+  (post_id, sender_id, receiver_id, content)
+VALUES (1, 2, 1,
+  'Czesc, mam srode 17:05. Pasuje Ci?');
+ 
+UPDATE messages
+SET read_at = now()
+WHERE post_id = 1 AND receiver_id = 1
+  AND read_at IS NULL;
+\end{lstlisting}
+ 
+\paragraph{T4. Zakończenie wymiany.}
+Autor (student 1) przechodzi do grupy 1, a~odpowiadający (student 2) do
+grupy 3. Wiersz wymiany jest blokowany (\texttt{FOR UPDATE}), a~jeśli
+którykolwiek krok się nie powiedzie, cała transakcja jest wycofywana
+i~żaden zapis się nie zmienia.
+ 
+\begin{lstlisting}[caption={T4. Zakończenie wymiany},label={lst:t4}]
+BEGIN;
+ 
+SELECT * FROM exchanges
+WHERE id = 1 AND status = 'Accepted'
+FOR UPDATE;
+ 
+UPDATE enrollments SET class_group_id = 1
+WHERE user_id = 1 AND class_group_id = 3;
+ 
+UPDATE enrollments SET class_group_id = 3
+WHERE user_id = 2 AND class_group_id = 1;
+ 
+UPDATE exchanges
+SET status = 'Completed',
+    completed_at = now()
+WHERE id = 1;
+ 
+UPDATE posts SET status = 'Completed'
+WHERE id = 1;
+ 
+COMMIT;
+\end{lstlisting}
+ 
+\subsection{Zapytania zaawansowane}
+ 
+Poza operacjami CRUD aplikacja wykorzystuje trzy zapytania: złączenie tabeli
+z~samą sobą, porównanie przedziałów czasu oraz funkcję okna \texttt{RANK}.
+ 
+\subsubsection*{Z1. Dopasowania ogłoszeń}
+Złączenie tabeli ogłoszeń samej ze sobą: ogłoszenie \texttt{b} pasuje do
+\texttt{a}, gdy \texttt{b} oddaje grupę, której chce \texttt{a}, i~chce
+grupy, którą oddaje \texttt{a}.
+ 
+\begin{lstlisting}[caption={Z1. Dopasowania ogłoszeń (self-join)},label={lst:z1}]
+SELECT b.id, b.author_id
+FROM posts a
+JOIN post_target_groups a_chce
+  ON a_chce.post_id = a.id
+JOIN posts b
+  ON b.offered_group_id =
+     a_chce.class_group_id
+JOIN post_target_groups b_chce
+  ON b_chce.post_id = b.id
+ AND b_chce.class_group_id =
+     a.offered_group_id
+WHERE a.id = 1
+  AND b.author_id <> a.author_id
+  AND b.status = 'Active';
+\end{lstlisting}
+ 
+\subsubsection*{Z2. Kolizje w planie zajęć}
+Sprawdza, czy nowa grupa (6) nie nachodzi na inne zajęcia studenta. Grupę,
+którą student oddaje (5), pomijamy. Kolizja występuje, gdy zajęcia są tego
+samego dnia, a~przedziały godzin się nakładają.
+ 
+\begin{lstlisting}[caption={Z2. Kolizje w planie zajęć (porównanie przedziałów czasu)},label={lst:z2}]
+SELECT g.id, g.day_of_week,
+       g.start_time, g.end_time
+FROM enrollments e
+JOIN class_groups g
+  ON g.id = e.class_group_id
+JOIN class_groups nowa ON nowa.id = 6
+WHERE e.user_id = 1
+  AND g.id <> 5
+  AND g.day_of_week = nowa.day_of_week
+  AND g.start_time < nowa.end_time
+  AND g.end_time > nowa.start_time;
+\end{lstlisting}
+ 
+\subsubsection*{Z3. Ranking porzucanych terminów}
+Dla każdego kursu liczy, ile osób chce odejść z~każdej grupy, a~funkcja okna
+\texttt{RANK()} numeruje grupy od najbardziej porzucanej.
+ 
+\begin{lstlisting}[caption={Z3. Ranking porzucanych terminów (funkcja okna RANK)},label={lst:z3}]
+SELECT c.name, g.class_type,
+       g.group_number,
+       COUNT(*) AS chce_odejsc,
+       RANK() OVER (
+         PARTITION BY c.id
+         ORDER BY COUNT(*) DESC
+       ) AS miejsce
+FROM posts p
+JOIN class_groups g
+  ON g.id = p.offered_group_id
+JOIN courses c ON c.id = g.course_id
+WHERE p.status = 'Active'
+GROUP BY c.id, c.name,
+         g.class_type, g.group_number;
+\end{lstlisting}
+ 
+\section{Prognoza charakteru encji}
+ 
+Założenia dla jednego semestru: ok.\ 3\,000 aktywnych użytkowników, średnio
+8 grup w~planie studenta, co trzeci student wystawia ogłoszenie. Kursy
+i~grupy trafiają do bazy tylko wtedy, gdy ktoś je zaimportuje z~USOS, a~nie
+cały katalog uczelni.
+ 
+
+ \section{Wymagania funkcjonalne i niefunkcjonalne}
+
+Wymagania biznesowe z Etapu 1 (WB.01--WB.18) zmapowano na wymagania funkcjonalne (WF)
+i niefunkcjonalne (WNF).
+
+\begin{description}[style=nextline, leftmargin=1.4em, itemsep=3pt, parsep=0pt, font=\normalfont\bfseries]
+\small
+
+\item[WB.01 Rejestracja i logowanie]
+WF.01 System musi umożliwiać założenie konta adresem e-mail w domenie \texttt{student.pwr.edu.pl}.\\
+WNF.01 System musi obsłużyć minimum 10\,000 kont użytkowników.\\
+WNF.02 Hasła muszą być przechowywane wyłącznie jako skrót.
+
+\item[WB.02 Tworzenie, edycja i usuwanie postów]
+WF.02 System musi umożliwiać dodanie, edycję i usunięcie własnego ogłoszenia.\\
+WF.03 System musi wskazywać pasujące ogłoszenia (odwrotne preferencje).
+
+\item[WB.03 Filtrowanie postów]
+WF.04 System musi umożliwiać filtrowanie ogłoszeń po kursie, formie zajęć i dniu tygodnia.\\
+WNF.03 Lista ogłoszeń musi ładować się w czasie poniżej 1 s.
+
+\item[WB.04 Pobranie kalendarza zajęć]
+WF.05 System musi umożliwiać pobranie kursu i jego grup z USOS API.
+
+\item[WB.05 Walidacja]
+WF.06 System musi odrzucać ogłoszenia na grupy, do których autor nie jest zapisany.
+
+\item[WB.06 Usuwanie postów po terminie]
+WF.07 System musi automatycznie wygaszać ogłoszenia po 14 dniach.
+
+\item[WB.07 Messenger]
+WF.08 System musi umożliwiać rozmowę z autorem ogłoszenia.\\
+WNF.04 Wiadomość musi dotrzeć do odbiorcy w czasie poniżej 2 s.
+
+\item[WB.08 Podział na role]
+WF.09 System musi rozróżniać role: student, moderator, administrator.
+
+\item[WB.09 Resetowanie hasła]
+WF.10 System musi umożliwiać reset hasła przez link wysłany e-mailem.
+
+\item[WB.11 Maile do prowadzących]
+WF.11 System musi generować wniosek o zmianę grupy z danymi obu studentów.
+
+\item[WB.13 Limit ogłoszeń]
+WF.12 System musi blokować dodanie ogłoszenia po osiągnięciu limitu 3 aktywnych.
+
+\item[WB.15 Autoryzacja Google]
+WF.13 System musi umożliwiać logowanie kontem Google w domenie PWr.
+
+\end{description}
+
+Poza zakresem projektu pozostają: WB.10 (MFA), WB.12 (formularz zgłoszeń), WB.14 (opinie),
+WB.16 (logowanie przez USOS -- wymaga osobnej zgody Działu Informatyzacji PWr),
+WB.17 (wymiany grupowe) i WB.18 (szyfrowanie wiadomości).
 
 \end{multicols*}
-
 
 \end{document}
