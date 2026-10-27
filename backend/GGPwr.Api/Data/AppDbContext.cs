@@ -47,6 +47,7 @@ public class AppDbContext : DbContext
             e.Property(c => c.WeekParity).HasConversion<string>().HasMaxLength(4);
             e.Property(c => c.ClassType).HasConversion<string>().HasMaxLength(1);
             e.Property(c => c.Room).HasMaxLength(20);
+            e.HasOne(g => g.Course).WithMany(c => c.ClassGroups).OnDelete(DeleteBehavior.Restrict);
             e.HasIndex(c => new { c.CourseId, c.ClassType, c.GroupNumber }).IsUnique();
 
             e.ToTable(t =>
