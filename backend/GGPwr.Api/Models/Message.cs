@@ -10,5 +10,4 @@ public class Message
     public User Receiver { get; set; } = null!;
     public string Content { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }
-    public DateTime UpdatedAt { get; set; }
 }

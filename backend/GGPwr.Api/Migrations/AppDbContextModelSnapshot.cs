@@ -329,10 +329,6 @@ namespace GGPwr.Api.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("sender_id");
 
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("updated_at");
-
                     b.HasKey("Id")
                         .HasName("pk_messages");
 
@@ -555,7 +551,7 @@ namespace GGPwr.Api.Migrations
                     b.HasOne("Course", "Course")
                         .WithMany("ClassGroups")
                         .HasForeignKey("CourseId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_class_groups_courses_course_id");
 
