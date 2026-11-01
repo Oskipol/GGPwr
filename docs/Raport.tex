@@ -125,32 +125,33 @@ w celu ułatwienia wymianą grup zajęciowych między studentami.
     \item Technologie backend: .Net, Dockploy, Sentry 
 \end{enumerate}
 \subsection*{Baza danych, tabele, relacje}
-Diagram ERD można znaleźć \href{run:fig/diagram_erd.pdf}{TUTAJ}
+Wszystkie połączenia w bazie znajdują się na
+diagramie ERD można znaleźć \href{run:fig/diagram_erd.pdf}{TUTAJ}
 \subsubsection*{Opis encji (tabel)}
 
 Każda tabela w bazie danych pełni określoną funkcję biznesową:
 
 \begin{itemize}[itemsep=3pt, parsep=0pt]
     \item \textbf{\texttt{courses}}: Przechowuje podstawowe informacje o przedmiotach akademickich, takie jak unikalny kod przedmiotu, nazwa, wydział oraz semestr.
-    \item \textbf{\texttt{users}}: Zawiera dane użytkowników (studentów) systemu, w tym dane logowania, zabezpieczenia MFA, role oraz dane osobowe.
-    \item \textbf{\texttt{class\_groups}}: Przechowuje szczegółowe informacje o konkretnych grupach zajęciowych, ich harmonogramie (dzień tygodnia, godziny), sali oraz danych prowadzącego.
-    \item \textbf{\texttt{enrollments}}: Tabela asocjacyjna łącząca użytkowników z grupami zajęciowymi, w których faktycznie uczestniczą (odzwierciedla zapisy).
+    \item \textbf{\texttt{users}}: Zawiera dane użytkowników, w tym dane logowania, zabezpieczenia MFA, role oraz dane osobowe.
+    \item \textbf{\texttt{class\_groups}}: Przechowuje szczegółowe informacje o konkretnych grupach zajęciowych, ich harmonogramie, sali oraz danych prowadzącego.
+    \item \textbf{\texttt{enrollments}}: Tabela łącząca użytkowników z grupami zajęciowymi, w których faktycznie uczestniczą.
     \item \textbf{\texttt{posts}}: Reprezentuje ogłoszenia tworzone przez użytkowników, którzy oferują oddanie lub wymianę konkretnej grupy zajęciowej.
-    \item \textbf{\texttt{post\_target\_groups}}: Tabela łącząca ogłoszenia z docelowymi grupami, na które autor ogłoszenia chciałby się zamienić (realizacja relacji wiele-do-wielu).
+    \item \textbf{\texttt{post\_target\_groups}}: Tabela łącząca ogłoszenia z docelowymi grupami, na które autor ogłoszenia chciałby się zamienić .
     \item \textbf{\texttt{exchanges}}: Służy do śledzenia transakcji i procesów wymiany między użytkownikami na podstawie ogłoszeń, uwzględniając statusy oraz terminy decyzyjne.
     \item \textbf{\texttt{messages}}: Obsługuje wewnętrzny system wiadomości (czat) powiązany z konkretnymi ogłoszeniami, umożliwiając komunikację między użytkownikami.
 \end{itemize}
 
 
-\section{Transakcje}
+\subsection*{Transakcje}
  
 Poniżej przedstawiono cztery najważniejsze transakcje aplikacji oraz trzy
 zapytania zaawansowane. Operacje zmieniające kilka tabel są wykonywane
-w~jednej transakcji (\texttt{BEGIN \dots{} COMMIT}), więc błąd w~dowolnym
+w~jednej transakcji, więc błąd w~dowolnym
 kroku wycofuje wszystkie zmiany. Liczby w~zapytaniach to przykładowe
-identyfikatory --- w~aplikacji podstawia je backend.
+identyfikatory w~aplikacji podstawia je backend.
  
-\paragraph{T1. Rejestracja użytkownika.}
+\paragraph{Rejestracja użytkownika.}
 Nowe konto dostaje domyślną rolę Student. Po kliknięciu linku z~e-maila
 backend zapisuje datę potwierdzenia adresu.
  
@@ -166,7 +167,7 @@ SET email_verified_at = now()
 WHERE email = '280010@student.pwr.edu.pl';
 \end{lstlisting}
  
-\paragraph{T2. Dodanie ogłoszenia.}
+\paragraph{Dodanie ogłoszenia.}
 Przed zapisem backend sprawdza, czy autor jest zapisany do oferowanej grupy
 i~czy nie ma już 3 aktywnych ogłoszeń. Ogłoszenie i~jego grupy docelowe są
 zapisywane w~jednej transakcji.
@@ -187,7 +188,7 @@ VALUES (1, 1), (1, 2);
 COMMIT;
 \end{lstlisting}
  
-\paragraph{T3. Wysłanie i odczytanie wiadomości.}
+\paragraph{Wysłanie i odczytanie wiadomości.}
 Wiadomość trafia do bazy, a~SignalR dostarcza ją odbiorcy na żywo. Otwarcie
 rozmowy oznacza wiadomości jako przeczytane.
  
@@ -203,7 +204,7 @@ WHERE post_id = 1 AND receiver_id = 1
   AND read_at IS NULL;
 \end{lstlisting}
  
-\paragraph{T4. Zakończenie wymiany.}
+\paragraph{Zakończenie wymiany.}
 Autor (student 1) przechodzi do grupy 1, a~odpowiadający (student 2) do
 grupy 3. Wiersz wymiany jest blokowany (\texttt{FOR UPDATE}), a~jeśli
 którykolwiek krok się nie powiedzie, cała transakcja jest wycofywana
@@ -233,12 +234,12 @@ WHERE id = 1;
 COMMIT;
 \end{lstlisting}
  
-\subsection{Zapytania zaawansowane}
+\subsubsection*{Zapytania zaawansowane}
  
 Poza operacjami CRUD aplikacja wykorzystuje trzy zapytania: złączenie tabeli
 z~samą sobą, porównanie przedziałów czasu oraz funkcję okna \texttt{RANK}.
  
-\subsubsection*{Z1. Dopasowania ogłoszeń}
+\subsubsection*{Dopasowania ogłoszeń}
 Złączenie tabeli ogłoszeń samej ze sobą: ogłoszenie \texttt{b} pasuje do
 \texttt{a}, gdy \texttt{b} oddaje grupę, której chce \texttt{a}, i~chce
 grupy, którą oddaje \texttt{a}.
@@ -260,9 +261,9 @@ WHERE a.id = 1
   AND b.status = 'Active';
 \end{lstlisting}
  
-\subsubsection*{Z2. Kolizje w planie zajęć}
-Sprawdza, czy nowa grupa (6) nie nachodzi na inne zajęcia studenta. Grupę,
-którą student oddaje (5), pomijamy. Kolizja występuje, gdy zajęcia są tego
+\subsubsection*{Kolizje w planie zajęć}
+Sprawdza, czy nowa grupa nie nachodzi na inne zajęcia studenta. Grupę,
+którą student oddaje. Kolizja występuje, gdy zajęcia są tego
 samego dnia, a~przedziały godzin się nakładają.
  
 \begin{lstlisting}[caption={Z2. Kolizje w planie zajęć (porównanie przedziałów czasu)},label={lst:z2}]
@@ -279,11 +280,11 @@ WHERE e.user_id = 1
   AND g.end_time > nowa.start_time;
 \end{lstlisting}
  
-\subsubsection*{Z3. Ranking porzucanych terminów}
+\subsubsection*{Ranking porzucanych terminów}
 Dla każdego kursu liczy, ile osób chce odejść z~każdej grupy, a~funkcja okna
 \texttt{RANK()} numeruje grupy od najbardziej porzucanej.
  
-\begin{lstlisting}[caption={Z3. Ranking porzucanych terminów (funkcja okna RANK)},label={lst:z3}]
+\begin{lstlisting}[caption={Z3. Ranking porzucanych terminów },label={lst:z3}]
 SELECT c.name, g.class_type,
        g.group_number,
        COUNT(*) AS chce_odejsc,
@@ -300,15 +301,15 @@ GROUP BY c.id, c.name,
          g.class_type, g.group_number;
 \end{lstlisting}
  
-\section{Prognoza charakteru encji}
+\subsection*{Prognoza charakteru encji}
  
 Założenia dla jednego semestru: ok.\ 3\,000 aktywnych użytkowników, średnio
-8 grup w~planie studenta, co trzeci student wystawia ogłoszenie. Kursy
+8 grup w~planie studenta, co czwarty student wystawia ogłoszenie. Kursy
 i~grupy trafiają do bazy tylko wtedy, gdy ktoś je zaimportuje z~USOS, a~nie
 cały katalog uczelni.
  
 
- \section{Wymagania funkcjonalne i niefunkcjonalne}
+ \subsection*{Wymagania funkcjonalne i niefunkcjonalne}
 
 Wymagania biznesowe z Etapu 1 (WB.01--WB.18) zmapowano na wymagania funkcjonalne (WF)
 i niefunkcjonalne (WNF).
@@ -317,7 +318,7 @@ i niefunkcjonalne (WNF).
 \small
 
 \item[WB.01 Rejestracja i logowanie]
-WF.01 System musi umożliwiać założenie konta adresem e-mail w domenie \texttt{student.pwr.edu.pl}.\\
+WF.01 System musi umożliwiać założenie konta \\
 WNF.01 System musi obsłużyć minimum 10\,000 kont użytkowników.\\
 WNF.02 Hasła muszą być przechowywane wyłącznie jako skrót.
 
