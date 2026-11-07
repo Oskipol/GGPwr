@@ -8,7 +8,7 @@ public class User
     public string LastName { get; set; } = string.Empty;
     public string StudentNumber { get; set; } = string.Empty;
     public UserRole Role { get; set; } = UserRole.Student;
-    public DateTime? EmailVerifiedAt { get; set; }
+    public DateTime? EmailVerifiedAt { get; set; } = null;
     public string? PasswordResetTokenHash { get; set; }
     public DateTime? PasswordResetExpiresAt { get; set; }
     public int FailedLoginCount { get; set; } = 0;
