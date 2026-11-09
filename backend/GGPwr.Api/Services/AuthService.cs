@@ -21,7 +21,7 @@ public class AuthService(
     {
         var email = req.Email.Trim().ToLower();
         var index = email.Split("@")[0];
-        if (!email.EndsWith("@student.pwr.edu.pl") || index.Length != 6 || index.All(char.IsDigit))
+        if (!email.EndsWith("@student.pwr.edu.pl") || index.Length != 6 || !index.All(char.IsDigit))
             return Result.Fail("Use student Pwr email, e.g. 123456@student.pwr.edu.pl");
 
         if (await db.Users.AnyAsync(u => u.Email == email))
