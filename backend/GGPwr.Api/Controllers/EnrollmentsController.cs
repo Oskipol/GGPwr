@@ -7,6 +7,12 @@ using Microsoft.AspNetCore.Mvc;
 
 public class EnrollmentsController(EnrollmentsService services) : ControllerBase
 {
+    [HttpGet("me")]
+    public async Task<IActionResult> GetMine()
+    {
+        var result = await services.GetMineAsync(User.GetId());
+        return Ok(result.Value);
+    }
     [HttpPost]
     public async Task<IActionResult> Create(CreateEnrollmentDTO dto)
     {
