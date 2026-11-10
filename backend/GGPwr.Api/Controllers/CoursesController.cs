@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Mvc;
 public class CoursesController(CoursesService courses) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> Search([FromQuery] string nazwa)
+    public async Task<IActionResult> Search([FromQuery] string search)
     {
-        var result = await courses.GetCourseAsync(nazwa);
+        var result = await courses.GetCourseAsync(search);
         return result.Success ? Ok(result.Value) : StatusCode(result.StatusCode, new { message = result.Error });
     }
     [HttpGet("{CourseId}/groups")]
