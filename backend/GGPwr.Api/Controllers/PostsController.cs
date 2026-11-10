@@ -39,4 +39,16 @@ public class PostsController(PostsService posts) : ControllerBase
         var result = await posts.UpdateAsync(User.GetId(), id, dto);
         return result.Success ? Ok(result.Value) : StatusCode(result.StatusCode, new { message = result.Error });
     }
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var result = await posts.DeleteAsync(User.GetId(), id);
+        return result.Success ? NoContent() : StatusCode(result.StatusCode, new { message = result.Error });
+    }
+    [HttpGet("{id:int}/matches")]
+    public async Task<IActionResult> GetMatches(int id)
+    {
+        var result = await posts.GetMatchesAsync(User.GetId(), id);
+        return result.Success ? Ok(result.Value) : StatusCode(result.StatusCode, new { message = result.Error });
+    }
 }

@@ -183,4 +183,61 @@ public class PostsService(AppDbContext db)
         var result = await ToDto(db.Posts.Where(p => p.Id == post.Id)).FirstAsync();
         return Result<PostDTO>.Ok(result);
     }
+    public async Task<Result> DeleteAsync(int userId, int postId)
+    {
+        var post = await db.Posts
+            .FirstOrDefaultAsync(p => p.Id == postId && p.AuthorId == userId && p.IsActive);
+        if (post is null)
+            return Result.Fail("Post not found", 404);
+
+        if (post.Status == PostStatus.Reserved)
+            return Result.Fail("This post has an accepted exchange. Cancel the exchange first", 409);
+
+        var now = DateTime.UtcNow;
+        var pending = await db.Exchanges
+            .Where(x => x.PostId == post.Id && x.Status == ExchangeStatus.Proposed)
+            .ToListAsync();
+        foreach (var x in pending)
+        {
+            x.Status = ExchangeStatus.Cancelled;
+            x.UpdatedAt = now;
+        }
+
+        post.IsActive = false;
+        post.UpdatedAt = now;
+        await db.SaveChangesAsync();
+        return Result.Ok();
+    }
+    public async Task<Result<List<PostDTO>>> GetMatchesAsync(int userId, int postId)
+    {
+        var mine = await db.Posts
+            .Where(p => p.Id == postId && p.AuthorId == userId && p.IsActive)
+            .Select(p => new
+            {
+                p.Status,
+                p.OfferedGroupId,
+                TargetIds = p.TargetGroups.Select(t => t.ClassGroupId).ToList(),
+            })
+            .FirstOrDefaultAsync();
+        if (mine is null)
+            return Result<List<PostDTO>>.Fail("Post not found", 404);
+
+        if (mine.Status != PostStatus.Active)
+            return Result<List<PostDTO>>.Ok([]);
+
+        var now = DateTime.UtcNow;
+        var matches = await ToDto(db.Posts
+                .Where(b =>
+                    b.IsActive &&
+                    b.Status == PostStatus.Active &&
+                    b.ExpiresAt > now &&
+                    b.AuthorId != userId &&
+                    mine.TargetIds.Contains(b.OfferedGroupId) &&
+                    b.TargetGroups.Any(t => t.ClassGroupId == mine.OfferedGroupId))
+                .OrderBy(b => b.CreatedAt)
+                .Take(20))
+            .ToListAsync();
+
+        return Result<List<PostDTO>>.Ok(matches);
+    }
 }
