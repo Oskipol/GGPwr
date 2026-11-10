@@ -18,4 +18,10 @@ public class CoursesController(CoursesService courses) : ControllerBase
         var result = await courses.GetGroupsAsync(CourseId);
         return result.Success ? Ok(result.Value) : StatusCode(result.StatusCode, new { message = result.Error });
     }
+    [HttpPost("import")]
+    public async Task<IActionResult> Import(ImportCourseDTO dto)
+    {
+        var result = await courses.ImportCourseAsync(dto.Code);
+        return result.Success ? Ok(result.Value) : StatusCode(result.StatusCode, new { message = result.Error });
+    }
 }
