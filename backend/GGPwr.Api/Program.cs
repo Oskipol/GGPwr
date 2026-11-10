@@ -16,6 +16,8 @@ builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<SmtpMailSender>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<CoursesService>();
+builder.Services.AddScoped<EnrollmentsService>();
+builder.Services.AddScoped<PostsService>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
