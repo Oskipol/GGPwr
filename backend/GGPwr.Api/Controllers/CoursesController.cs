@@ -1,0 +1,21 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route("api/courses")]
+[Authorize]
+public class CoursesController(CoursesService courses) : ControllerBase
+{
+    [HttpGet]
+    public async Task<IActionResult> Search([FromQuery] string nazwa)
+    {
+        var result = await courses.GetCourseAsync(nazwa);
+        return result.Success ? Ok(result.Value) : StatusCode(result.StatusCode, new { message = result.Error });
+    }
+    [HttpGet("{CourseId}/groups")]
+    public async Task<IActionResult> GetGroups(int CourseId)
+    {
+        var result = await courses.GetGroupsAsync(CourseId);
+        return result.Success ? Ok(result.Value) : StatusCode(result.StatusCode, new { message = result.Error });
+    }
+}
