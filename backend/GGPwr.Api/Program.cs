@@ -15,6 +15,7 @@ builder.Services.AddDataProtection();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<SmtpMailSender>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<CoursesService>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -42,7 +43,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 builder.Services.AddAuthorization();
-builder.Services.AddHttpClient<UsosClient>(c => c.BaseAddress = new Uri("https://apps.usos.pwr.edu.pl/"));
+builder.Services.AddHttpClient<UsosClient>(c => { c.BaseAddress = new Uri("https://apps.usos.pwr.edu.pl/"); c.Timeout = TimeSpan.FromSeconds(20); });
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
