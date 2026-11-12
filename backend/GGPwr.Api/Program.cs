@@ -21,8 +21,13 @@ builder.Services.AddScoped<PostsService>();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<AppDbContext>(o => o.UseNpgsql(builder.Configuration.GetConnectionString("Default")).UseSnakeCaseNamingConvention());
-
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        o => o.EnableRetryOnFailure(
+            maxRetryCount: 10,
+            maxRetryDelay: TimeSpan.FromSeconds(5),
+            errorCodesToAdd: null)));
 var jwtKey = builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("No Jwt:Key");
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
