@@ -26,84 +26,67 @@ namespace GGPwr.Api.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasColumnName("id");
+                        .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("ClassType")
                         .IsRequired()
                         .HasMaxLength(1)
-                        .HasColumnType("character varying(1)")
-                        .HasColumnName("class_type");
+                        .HasColumnType("character varying(1)");
 
                     b.Property<int>("CourseId")
-                        .HasColumnType("integer")
-                        .HasColumnName("course_id");
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
 
                     b.Property<int>("DayOfWeek")
-                        .HasColumnType("integer")
-                        .HasColumnName("day_of_week");
+                        .HasColumnType("integer");
 
                     b.Property<TimeOnly>("EndTime")
-                        .HasColumnType("time without time zone")
-                        .HasColumnName("end_time");
+                        .HasColumnType("time without time zone");
 
                     b.Property<int>("GroupNumber")
-                        .HasColumnType("integer")
-                        .HasColumnName("group_number");
+                        .HasColumnType("integer");
 
                     b.Property<bool>("IsActive")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_active");
+                        .HasColumnType("boolean");
 
                     b.Property<string>("LecturerEmail")
-                        .HasColumnType("text")
-                        .HasColumnName("lecturer_email");
+                        .HasColumnType("text");
 
                     b.Property<string>("LecturerName")
-                        .HasColumnType("text")
-                        .HasColumnName("lecturer_name");
+                        .HasColumnType("text");
 
                     b.Property<string>("Room")
                         .HasMaxLength(20)
-                        .HasColumnType("character varying(20)")
-                        .HasColumnName("room");
+                        .HasColumnType("character varying(20)");
 
                     b.Property<TimeOnly>("StartTime")
-                        .HasColumnType("time without time zone")
-                        .HasColumnName("start_time");
+                        .HasColumnType("time without time zone");
 
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("updated_at")
                         .HasDefaultValueSql("now()");
 
                     b.Property<int?>("UsosUnitId")
-                        .HasColumnType("integer")
-                        .HasColumnName("usos_unit_id");
+                        .HasColumnType("integer");
 
                     b.Property<string>("WeekParity")
                         .IsRequired()
                         .HasMaxLength(4)
-                        .HasColumnType("character varying(4)")
-                        .HasColumnName("week_parity");
+                        .HasColumnType("character varying(4)");
 
-                    b.HasKey("Id")
-                        .HasName("pk_class_groups");
+                    b.HasKey("Id");
 
                     b.HasIndex("CourseId", "ClassType", "GroupNumber")
-                        .IsUnique()
-                        .HasDatabaseName("ix_class_groups_course_id_class_type_group_number");
+                        .IsUnique();
 
-                    b.ToTable("class_groups", null, t =>
+                    b.ToTable("ClassGroups", t =>
                         {
                             t.HasCheckConstraint("ck_class_groups_time", "start_time<end_time");
 
@@ -115,176 +98,143 @@ namespace GGPwr.Api.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasColumnName("id");
+                        .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Code")
                         .IsRequired()
                         .HasMaxLength(40)
-                        .HasColumnType("character varying(40)")
-                        .HasColumnName("code");
+                        .HasColumnType("character varying(40)");
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
 
                     b.Property<string>("Faculty")
                         .IsRequired()
                         .HasMaxLength(20)
-                        .HasColumnType("character varying(20)")
-                        .HasColumnName("faculty");
+                        .HasColumnType("character varying(20)");
 
                     b.Property<bool>("IsActive")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_active");
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("name");
+                        .HasColumnType("text");
 
                     b.Property<string>("Term")
                         .IsRequired()
                         .HasMaxLength(12)
-                        .HasColumnType("character varying(12)")
-                        .HasColumnName("term");
+                        .HasColumnType("character varying(12)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("updated_at")
                         .HasDefaultValueSql("now()");
 
-                    b.HasKey("Id")
-                        .HasName("pk_courses");
+                    b.HasKey("Id");
 
                     b.HasIndex("Code", "Term")
-                        .IsUnique()
-                        .HasDatabaseName("ix_courses_code_term");
+                        .IsUnique();
 
-                    b.ToTable("courses", (string)null);
+                    b.ToTable("Courses");
                 });
 
             modelBuilder.Entity("Enrollment", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasColumnName("id");
+                        .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("ClassGroupId")
-                        .HasColumnType("integer")
-                        .HasColumnName("class_group_id");
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
 
                     b.Property<string>("Source")
                         .IsRequired()
                         .HasMaxLength(6)
-                        .HasColumnType("character varying(6)")
-                        .HasColumnName("source");
+                        .HasColumnType("character varying(6)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("updated_at")
                         .HasDefaultValueSql("now()");
 
                     b.Property<int>("UserId")
-                        .HasColumnType("integer")
-                        .HasColumnName("user_id");
+                        .HasColumnType("integer");
 
-                    b.HasKey("Id")
-                        .HasName("pk_enrollments");
+                    b.HasKey("Id");
 
-                    b.HasIndex("ClassGroupId")
-                        .HasDatabaseName("ix_enrollments_class_group_id");
+                    b.HasIndex("ClassGroupId");
 
                     b.HasIndex("UserId", "ClassGroupId")
-                        .IsUnique()
-                        .HasDatabaseName("ix_enrollments_user_id_class_group_id");
+                        .IsUnique();
 
-                    b.ToTable("enrollments", (string)null);
+                    b.ToTable("Enrollments");
                 });
 
             modelBuilder.Entity("Exchange", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasColumnName("id");
+                        .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime?>("AcceptedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("accepted_at");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime?>("CompletedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("completed_at");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
 
                     b.Property<DateTime>("DecisionDeadline")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("decision_deadline")
                         .HasDefaultValueSql("now() + interval '48 hours'");
 
                     b.Property<int>("PostId")
-                        .HasColumnType("integer")
-                        .HasColumnName("post_id");
+                        .HasColumnType("integer");
 
                     b.Property<int>("ResponderGroupId")
-                        .HasColumnType("integer")
-                        .HasColumnName("responder_group_id");
+                        .HasColumnType("integer");
 
                     b.Property<int>("ResponderId")
-                        .HasColumnType("integer")
-                        .HasColumnName("responder_id");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(10)
-                        .HasColumnType("character varying(10)")
-                        .HasColumnName("status");
+                        .HasColumnType("character varying(10)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("updated_at")
                         .HasDefaultValueSql("now()");
 
-                    b.HasKey("Id")
-                        .HasName("pk_exchanges");
+                    b.HasKey("Id");
 
                     b.HasIndex("PostId")
                         .IsUnique()
-                        .HasDatabaseName("ix_exchanges_post_id")
                         .HasFilter("status IN ('Proposed', 'Accepted')");
 
-                    b.HasIndex("ResponderGroupId")
-                        .HasDatabaseName("ix_exchanges_responder_group_id");
+                    b.HasIndex("ResponderGroupId");
 
-                    b.HasIndex("ResponderId")
-                        .HasDatabaseName("ix_exchanges_responder_id");
+                    b.HasIndex("ResponderId");
 
-                    b.ToTable("exchanges", null, t =>
+                    b.ToTable("Exchanges", t =>
                         {
                             t.HasCheckConstraint("ck_exchanges_accepted", "status <> 'Accepted' OR accepted_at IS NOT NULL");
 
@@ -296,52 +246,41 @@ namespace GGPwr.Api.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasColumnName("id");
+                        .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Content")
                         .IsRequired()
                         .HasMaxLength(2000)
-                        .HasColumnType("character varying(2000)")
-                        .HasColumnName("content");
+                        .HasColumnType("character varying(2000)");
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
 
                     b.Property<int>("PostId")
-                        .HasColumnType("integer")
-                        .HasColumnName("post_id");
+                        .HasColumnType("integer");
 
                     b.Property<DateTime?>("ReadAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("read_at");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("ReceiverId")
-                        .HasColumnType("integer")
-                        .HasColumnName("receiver_id");
+                        .HasColumnType("integer");
 
                     b.Property<int>("SenderId")
-                        .HasColumnType("integer")
-                        .HasColumnName("sender_id");
+                        .HasColumnType("integer");
 
-                    b.HasKey("Id")
-                        .HasName("pk_messages");
+                    b.HasKey("Id");
 
-                    b.HasIndex("SenderId")
-                        .HasDatabaseName("ix_messages_sender_id");
+                    b.HasIndex("SenderId");
 
-                    b.HasIndex("PostId", "CreatedAt")
-                        .HasDatabaseName("ix_messages_post_id_created_at");
+                    b.HasIndex("PostId", "CreatedAt");
 
-                    b.HasIndex("ReceiverId", "ReadAt")
-                        .HasDatabaseName("ix_messages_receiver_id_read_at");
+                    b.HasIndex("ReceiverId", "ReadAt");
 
-                    b.ToTable("messages", null, t =>
+                    b.ToTable("Messages", t =>
                         {
                             t.HasCheckConstraint("ck_messages_not_self", "sender_id <> receiver_id");
                         });
@@ -351,196 +290,156 @@ namespace GGPwr.Api.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasColumnName("id");
+                        .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("AuthorId")
-                        .HasColumnType("integer")
-                        .HasColumnName("author_id");
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
 
                     b.Property<string>("Description")
                         .HasMaxLength(1000)
-                        .HasColumnType("character varying(1000)")
-                        .HasColumnName("description");
+                        .HasColumnType("character varying(1000)");
 
                     b.Property<DateTime>("ExpiresAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("expires_at");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<bool>("IsActive")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_active");
+                        .HasColumnType("boolean");
 
                     b.Property<int>("OfferedGroupId")
-                        .HasColumnType("integer")
-                        .HasColumnName("offered_group_id");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(10)
-                        .HasColumnType("character varying(10)")
-                        .HasColumnName("status");
+                        .HasColumnType("character varying(10)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("updated_at")
                         .HasDefaultValueSql("now()");
 
-                    b.HasKey("Id")
-                        .HasName("pk_posts");
+                    b.HasKey("Id");
 
-                    b.HasIndex("OfferedGroupId")
-                        .HasDatabaseName("ix_posts_offered_group_id");
+                    b.HasIndex("OfferedGroupId");
 
                     b.HasIndex("AuthorId", "OfferedGroupId")
                         .IsUnique()
-                        .HasDatabaseName("ix_posts_author_id_offered_group_id")
                         .HasFilter("status IN ('Active', 'Reserved') AND is_active");
 
-                    b.HasIndex("Status", "ExpiresAt")
-                        .HasDatabaseName("ix_posts_status_expires_at");
+                    b.HasIndex("Status", "ExpiresAt");
 
-                    b.ToTable("posts", (string)null);
+                    b.ToTable("Posts");
                 });
 
             modelBuilder.Entity("PostTargetGroup", b =>
                 {
                     b.Property<int>("PostId")
-                        .HasColumnType("integer")
-                        .HasColumnName("post_id");
+                        .HasColumnType("integer");
 
                     b.Property<int>("ClassGroupId")
-                        .HasColumnType("integer")
-                        .HasColumnName("class_group_id");
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
 
-                    b.HasKey("PostId", "ClassGroupId")
-                        .HasName("pk_post_target_groups");
+                    b.HasKey("PostId", "ClassGroupId");
 
-                    b.HasIndex("ClassGroupId")
-                        .HasDatabaseName("ix_post_target_groups_class_group_id");
+                    b.HasIndex("ClassGroupId");
 
-                    b.ToTable("post_target_groups", (string)null);
+                    b.ToTable("PostTargetGroups");
                 });
 
             modelBuilder.Entity("User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasColumnName("id");
+                        .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_at")
                         .HasDefaultValueSql("now()");
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("email");
+                        .HasColumnType("text");
 
                     b.Property<DateTime?>("EmailVerifiedAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("email_verified_at");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<int>("FailedLoginCount")
-                        .HasColumnType("integer")
-                        .HasColumnName("failed_login_count");
+                        .HasColumnType("integer");
 
                     b.Property<string>("FirstName")
                         .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("first_name");
+                        .HasColumnType("text");
 
                     b.Property<string>("GoogleId")
-                        .HasColumnType("text")
-                        .HasColumnName("google_id");
+                        .HasColumnType("text");
 
                     b.Property<bool>("IsActive")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_active");
+                        .HasColumnType("boolean");
 
                     b.Property<string>("LastName")
                         .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("last_name");
+                        .HasColumnType("text");
 
                     b.Property<DateTime?>("LockedUntil")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("locked_until");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("MfaSecret")
-                        .HasColumnType("text")
-                        .HasColumnName("mfa_secret");
+                        .HasColumnType("text");
 
                     b.Property<string>("PasswordHash")
-                        .HasColumnType("text")
-                        .HasColumnName("password_hash");
+                        .HasColumnType("text");
 
                     b.Property<DateTime?>("PasswordResetExpiresAt")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("password_reset_expires_at");
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("PasswordResetTokenHash")
-                        .HasColumnType("text")
-                        .HasColumnName("password_reset_token_hash");
+                        .HasColumnType("text");
 
                     b.Property<string>("Role")
                         .IsRequired()
                         .HasMaxLength(10)
-                        .HasColumnType("character varying(10)")
-                        .HasColumnName("role");
+                        .HasColumnType("character varying(10)");
 
                     b.Property<string>("StudentNumber")
                         .IsRequired()
                         .HasMaxLength(6)
-                        .HasColumnType("character varying(6)")
-                        .HasColumnName("student_number");
+                        .HasColumnType("character varying(6)");
 
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("updated_at")
                         .HasDefaultValueSql("now()");
 
-                    b.HasKey("Id")
-                        .HasName("pk_users");
+                    b.HasKey("Id");
 
                     b.HasIndex("Email")
-                        .IsUnique()
-                        .HasDatabaseName("ix_users_email");
+                        .IsUnique();
 
                     b.HasIndex("GoogleId")
-                        .IsUnique()
-                        .HasDatabaseName("ix_users_google_id");
+                        .IsUnique();
 
                     b.HasIndex("PasswordResetTokenHash")
-                        .IsUnique()
-                        .HasDatabaseName("ix_users_password_reset_token_hash");
+                        .IsUnique();
 
                     b.HasIndex("StudentNumber")
-                        .IsUnique()
-                        .HasDatabaseName("ix_users_student_number");
+                        .IsUnique();
 
-                    b.ToTable("users", null, t =>
+                    b.ToTable("Users", t =>
                         {
                             t.HasCheckConstraint("ck_users_email", "email LIKE '%@student.pwr.edu.pl'");
                         });
@@ -552,8 +451,7 @@ namespace GGPwr.Api.Migrations
                         .WithMany("ClassGroups")
                         .HasForeignKey("CourseId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_class_groups_courses_course_id");
+                        .IsRequired();
 
                     b.Navigation("Course");
                 });
@@ -564,15 +462,13 @@ namespace GGPwr.Api.Migrations
                         .WithMany()
                         .HasForeignKey("ClassGroupId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_enrollments_class_groups_class_group_id");
+                        .IsRequired();
 
                     b.HasOne("User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_enrollments_users_user_id");
+                        .IsRequired();
 
                     b.Navigation("ClassGroup");
 
@@ -585,22 +481,19 @@ namespace GGPwr.Api.Migrations
                         .WithMany()
                         .HasForeignKey("PostId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_exchanges_posts_post_id");
+                        .IsRequired();
 
                     b.HasOne("ClassGroup", "ResponderGroup")
                         .WithMany()
                         .HasForeignKey("ResponderGroupId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_exchanges_class_groups_responder_group_id");
+                        .IsRequired();
 
                     b.HasOne("User", "Responder")
                         .WithMany()
                         .HasForeignKey("ResponderId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_exchanges_users_responder_id");
+                        .IsRequired();
 
                     b.Navigation("Post");
 
@@ -615,22 +508,19 @@ namespace GGPwr.Api.Migrations
                         .WithMany()
                         .HasForeignKey("PostId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_messages_posts_post_id");
+                        .IsRequired();
 
                     b.HasOne("User", "Receiver")
                         .WithMany()
                         .HasForeignKey("ReceiverId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_messages_users_receiver_id");
+                        .IsRequired();
 
                     b.HasOne("User", "Sender")
                         .WithMany()
                         .HasForeignKey("SenderId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_messages_users_sender_id");
+                        .IsRequired();
 
                     b.Navigation("Post");
 
@@ -645,15 +535,13 @@ namespace GGPwr.Api.Migrations
                         .WithMany()
                         .HasForeignKey("AuthorId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_posts_users_author_id");
+                        .IsRequired();
 
                     b.HasOne("ClassGroup", "OfferedGroup")
                         .WithMany()
                         .HasForeignKey("OfferedGroupId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_posts_class_groups_offered_group_id");
+                        .IsRequired();
 
                     b.Navigation("Author");
 
@@ -666,15 +554,13 @@ namespace GGPwr.Api.Migrations
                         .WithMany()
                         .HasForeignKey("ClassGroupId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("fk_post_target_groups_class_groups_class_group_id");
+                        .IsRequired();
 
                     b.HasOne("Post", "Post")
                         .WithMany("TargetGroups")
                         .HasForeignKey("PostId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_post_target_groups_posts_post_id");
+                        .IsRequired();
 
                     b.Navigation("ClassGroup");
 
