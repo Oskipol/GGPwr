@@ -18,5 +18,11 @@ public class MessagesController(MessagesService messages, IHubContext<MessagesHu
             .SendAsync("ReceiveMessage", result.Value);
         return StatusCode(201, result.Value);
     }
-
+    [HttpGet("{postId:int, receiverId:int}")]
+    public async Task<IActionResult> GetMessages(int postId, int receiverId)
+    {
+        var result = await messages.GetMessagesAsync(postId, receiverId, User.GetId());
+        if (!result.Success) return StatusCode(result.StatusCode, new { message = result.Error });
+        return Ok(result.Value);
+    }
 }
