@@ -1,0 +1,1 @@
+public record MessageDTO(int PostId, int ReceiverId, string Content, DateTime? Timestamp);
