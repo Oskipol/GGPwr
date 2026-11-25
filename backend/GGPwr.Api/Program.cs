@@ -19,6 +19,8 @@ builder.Services.AddScoped<CoursesService>();
 builder.Services.AddScoped<EnrollmentsService>();
 builder.Services.AddScoped<PostsService>();
 builder.Services.AddScoped<ExchangeService>();
+builder.Services.AddScoped<MessagesService>();
+builder.Services.AddSignalR();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -81,5 +83,6 @@ if (app.Environment.IsDevelopment())
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHub<MessagesHub>("/api/hubs/messages");
 
 app.Run();

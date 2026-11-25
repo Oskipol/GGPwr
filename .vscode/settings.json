@@ -1,0 +1,4 @@
+{
+  "dotnet.defaultSolution": "backend/GGPwr.slnx",
+  "dotnet.projects.enableFileBasedPrograms": false
+}

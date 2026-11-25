@@ -3,28 +3,36 @@ using Microsoft.EntityFrameworkCore;
 
 public class MessagesService(AppDbContext db)
 {
-    public async Task<Result<MessageDTO>> SendMessageAsync(MessageDTO message, int UserId)
+    public async Task<Result<MessageDTO>> SendMessageAsync(SendMessageDTO message, int userId)
     {
-        var messageData=await db.messages.FirstOrDefaultAsync(m => m.PostId == message.PostId&&(m.SenderId==UserId||m.ReceiverId==UserId)&&(m.SenderId==message.ReceiverId||m.ReceiverId==message.ReceiverId));
-        if (messageData is null)
+        var post = await db.Posts.FirstOrDefaultAsync(p => p.Id == message.PostId && p.IsActive);
+        if (post == null) return Result<MessageDTO>.Fail("Post not found", 404);
+        if (post.Status == PostStatus.Completed || post.Status == PostStatus.Expired || post.ExpiresAt <= DateTime.UtcNow)
+            return Result<MessageDTO>.Fail("This post is closed", 409);
+
+        var content = message.Content.Trim();
+        if (content.Length == 0) return Result<MessageDTO>.Fail("Message can't be empty", 400);
+        var receiver = post.AuthorId;
+        if (userId == post.AuthorId)
         {
-            var post = await db.posts.FirstOrDefaultAsync(p => p.Id == message.PostId);
-            if (post is null) return Result<MessageDTO>.Fail("Post not found", 404);
-            if(post.Status==PostStatus.Expired||!post.IsActive||post.ExpiresAt < DateTime.UtcNows) return Result<MessageDTO>.Fail("Post is closed", 409);
-            if(userId==post.AuthorId) return Result<MessageDTO>.Fail("You cannot send a message to your own post", 409);
+            if (message.ReceiverId is null) return Result<MessageDTO>.Fail("You can't send a message", 400);
+            var wroteToMe = await db.Messages.AnyAsync(m =>
+    m.PostId == post.Id && m.SenderId == message.ReceiverId && m.ReceiverId == userId);
+            if (!wroteToMe) return Result<MessageDTO>.Fail("You can only reply to users who wrote to you", 403);
+            receiver = message.ReceiverId.Value;
         }
+
         var newMessage = new Message
         {
             PostId = message.PostId,
-            SenderId = UserId,
-            ReceiverId = message.ReceiverId,
-            Content = message.Content,
-            Timestamp = DateTime.UtcNow
+            SenderId = userId,
+            ReceiverId = receiver,
+            Content = content,
+            CreatedAt = DateTime.UtcNow
         };
-        db.messages.Add(newMessage);
+        db.Messages.Add(newMessage);
         await db.SaveChangesAsync();
-        return Result<MessageDTO>.Ok(new MessageDTO(newMessage.PostId, newMessage.ReceiverId, newMessage.Content, newMessage.Timestamp));
+        return Result<MessageDTO>.Ok(new MessageDTO(newMessage.Id, newMessage.PostId, newMessage.SenderId, newMessage.ReceiverId, newMessage.Content, newMessage.CreatedAt, newMessage.ReadAt));
     }
-    
 
 }

@@ -1,19 +1,21 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
-using GGPwr.Api.Services; 
+using Microsoft.AspNetCore.SignalR;
 
 [Authorize]
 
 [ApiController]
 [Route("api/messages")]
-public class MessagesController(MessagesService messages, IHubContext<MessagesHub> hub) : BaseController
+public class MessagesController(MessagesService messages, IHubContext<MessagesHub> hub) : ControllerBase
 {
     [HttpPost]
-    public async Task<IActionResult> SendMessage(MessageDTO message)
+    public async Task<IActionResult> SendMessage(SendMessageDTO message)
     {
         var result = await messages.SendMessageAsync(message, User.GetId());
         if (!result.Success) return StatusCode(result.StatusCode, new { message = result.Error });
-        await hub.Clients.User(message.ReceiverId.ToString()).SendAsync("ReceiveMessage", result.Value);
+        await hub.Clients
+            .Users(result.Value!.SenderId.ToString(), result.Value.ReceiverId.ToString())
+            .SendAsync("ReceiveMessage", result.Value);
         return StatusCode(201, result.Value);
     }
 
