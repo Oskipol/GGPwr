@@ -25,5 +25,6 @@ public class MessagesService(AppDbContext db)
         await db.SaveChangesAsync();
         return Result<MessageDTO>.Ok(new MessageDTO(newMessage.PostId, newMessage.ReceiverId, newMessage.Content, newMessage.Timestamp));
     }
+    
 
 }
