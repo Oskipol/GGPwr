@@ -25,4 +25,10 @@ public class MessagesController(MessagesService messages, IHubContext<MessagesHu
         if (!result.Success) return StatusCode(result.StatusCode, new { message = result.Error });
         return Ok(result.Value);
     }
+    [HttpGet("{postId:int}/history/")]
+    public async Task<IActionResult> GetMessagesHistory(int postId, int receiverId)
+    {
+        var result = await messages.GetMessagesHistoryAsync(postId, receiverId, User.GetId());
+        return result.Success ? Ok(result.Value) : StatusCode(result.StatusCode, new { message = result.Error });
+    }
 }

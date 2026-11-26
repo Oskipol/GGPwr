@@ -34,5 +34,17 @@ public class MessagesService(AppDbContext db)
         await db.SaveChangesAsync();
         return Result<MessageDTO>.Ok(new MessageDTO(newMessage.Id, newMessage.PostId, newMessage.SenderId, newMessage.ReceiverId, newMessage.Content, newMessage.CreatedAt, newMessage.ReadAt));
     }
+    public async Task<Result<List<MessageDTO>>> GetMessagesHistoryAsync(int postId, int receiceiverId, int userId)
+    {
+        var now = DateTime.UtcNow;
+        var post = await db.Posts.FirstOrDefaultAsync(p => p.Id == postId && p.IsActive);
+        if (post == null) return Result<List<MessageDTO>>.Fail("Post not found", 404);
+        if (post.Status == PostStatus.Expired || post.ExpiresAt <= now) return Result<List<MessageDTO>>.Fail("This post is closed", 409);
+        var message = await db.Messages.Where(m => m.PostId == postId && ((m.SenderId == userId && m.ReceiverId == receiceiverId) || (m.SenderId == receiceiverId && m.ReceiverId == userId)))
+            .OrderBy(m => m.CreatedAt)
+            .Select(m => new MessageDTO(m.Id, m.PostId, m.SenderId, m.ReceiverId, m.Content, m.CreatedAt, m.ReadAt))
+            .ToListAsync();
+        return Result<List<MessageDTO>>.Ok(message);
+    }
 
 }
