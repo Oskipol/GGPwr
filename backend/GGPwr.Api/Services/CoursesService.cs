@@ -151,4 +151,32 @@ public class CoursesService(
         var day = best.Key.DayOfWeek == System.DayOfWeek.Sunday ? 7 : (int)best.Key.DayOfWeek;
         return new Slot(day, best.Key.Start, best.Key.End, parity, room);
     }
+    public async Task<Result<List<GroupRankingDTO>>> GetRankingAsync(int courseId)
+    {
+        if (!await db.Courses.AnyAsync(c => c.Id == courseId && c.IsActive))
+            return Result<List<GroupRankingDTO>>.Fail("Course not found", 404);
+
+        var rows = await db.Database.SqlQuery<GroupRankingRow>($"""
+        SELECT g.class_type,
+               g.group_number,
+               g.day_of_week,
+               g.start_time,
+               COUNT(*) AS leaving,
+               RANK() OVER (PARTITION BY g.class_type ORDER BY COUNT(*) DESC) AS place
+        FROM posts p
+        JOIN class_groups g ON g.id = p.offered_group_id
+        WHERE g.course_id = {courseId}
+          AND p.is_active
+          AND p.status = 'Active'
+          AND p.expires_at > now()
+        GROUP BY g.id, g.class_type, g.group_number, g.day_of_week, g.start_time
+        ORDER BY g.class_type, place, g.group_number
+        """).ToListAsync();
+
+        var result = rows
+            .Select(r => new GroupRankingDTO(r.ClassType, r.GroupNumber, r.DayOfWeek, r.StartTime, (int)r.Leaving, (int)r.Place))
+            .ToList();
+
+        return Result<List<GroupRankingDTO>>.Ok(result);
+    }
 }

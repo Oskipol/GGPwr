@@ -18,17 +18,28 @@ public class MessagesController(MessagesService messages, IHubContext<MessagesHu
             .SendAsync("ReceiveMessage", result.Value);
         return StatusCode(201, result.Value);
     }
-    [HttpGet("{postId:int, receiverId:int}")]
-    public async Task<IActionResult> GetMessages(int postId, int receiverId)
-    {
-        var result = await messages.GetMessagesAsync(postId, receiverId, User.GetId());
-        if (!result.Success) return StatusCode(result.StatusCode, new { message = result.Error });
-        return Ok(result.Value);
-    }
-    [HttpGet("{postId:int}/history/")]
-    public async Task<IActionResult> GetMessagesHistory(int postId, int receiverId)
+    [HttpGet("{postId:int}/history")]
+    public async Task<IActionResult> GetMessagesHistory(int postId, [FromQuery] int? receiverId)
     {
         var result = await messages.GetMessagesHistoryAsync(postId, receiverId, User.GetId());
         return result.Success ? Ok(result.Value) : StatusCode(result.StatusCode, new { message = result.Error });
+    }
+    [HttpPost("read")]
+    public async Task<IActionResult> MarkRead(MarkReadDTO dto)
+    {
+        var userId = User.GetId();
+        var result = await messages.MarkReadAsync(dto, userId);
+        if (!result.Success) return StatusCode(result.StatusCode, new { message = result.Error });
+
+        await hub.Clients.User(result.Value.ToString())
+            .SendAsync("MessagesRead", new { postId = dto.PostId, readerId = userId });
+        return NoContent();
+    }
+
+    [HttpGet("conversations")]
+    public async Task<IActionResult> GetConversations()
+    {
+        var result = await messages.GetConversationsAsync(User.GetId());
+        return Ok(result.Value);
     }
 }

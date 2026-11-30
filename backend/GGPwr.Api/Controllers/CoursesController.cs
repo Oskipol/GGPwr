@@ -24,4 +24,10 @@ public class CoursesController(CoursesService courses) : ControllerBase
         var result = await courses.ImportCourseAsync(dto.Code);
         return result.Success ? Ok(result.Value) : StatusCode(result.StatusCode, new { message = result.Error });
     }
+    [HttpGet("{courseId:int}/ranking")]
+    public async Task<IActionResult> GetRanking(int courseId)
+    {
+        var result = await courses.GetRankingAsync(courseId);
+        return result.Success ? Ok(result.Value) : StatusCode(result.StatusCode, new { message = result.Error });
+    }
 }
