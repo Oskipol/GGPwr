@@ -1,0 +1,25 @@
+info:
+  name: "Wypisanie z grupy z aktywnym ogłoszeniem"
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/enrollments/{{enrollmentAId}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 409", function () {
+          expect(res.status).to.equal(409);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Walidacja:** nie można usunąć zapisu, dla którego istnieje aktywne ogłoszenie.

@@ -1,0 +1,32 @@
+info:
+  name: "Login – złe hasło"
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/auth/login"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "{{emailA}}",
+        "password": "zlehaslo123"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 401", function () {
+          expect(res.status).to.equal(401);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Błędne hasło zwraca 401 z ogólnym komunikatem, który nie zdradza, czy konto istnieje.

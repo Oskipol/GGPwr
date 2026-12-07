@@ -1,0 +1,29 @@
+info:
+  name: "Konwersacje A (nieprzeczytane)"
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/messages/conversations"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () {
+          expect(res.status).to.equal(200);
+        });
+        test("jest nieprzeczytana wiadomość od B", function () {
+          var c = res.body.find(function (x) { return x.postId == bru.getVar("postAId"); });
+          expect(c.unreadCount).to.be.above(0);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Lista rozmów z licznikiem nieprzeczytanych (GROUP BY po ogłoszeniu i rozmówcy).

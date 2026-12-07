@@ -1,0 +1,35 @@
+info:
+  name: "B pisze do autora ogłoszenia A"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/messages"
+  body:
+    type: json
+    data: |-
+      {
+        "postId": "{{postAId}}",
+        "content": "Cześć, ogłoszenie aktualne?"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("wiadomość wysłana", function () {
+          expect(res.status).to.be.within(200, 299);
+        });
+        test("odbiorcą jest autor ogłoszenia", function () {
+          expect(res.body.receiverId).to.equal(bru.getVar("userAId"));
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **T3 – wysłanie wiadomości.** Osoba zainteresowana pisze do autora ogłoszenia (odbiorca ustalany automatycznie).

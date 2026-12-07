@@ -1,0 +1,36 @@
+info:
+  name: "Z2 – zapis B do grupy kolidującej"
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/enrollments"
+  body:
+    type: json
+    data: |-
+      {
+        "classGroupId": "{{collisionGroupId}}"
+      }
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        if (!bru.getVar("collisionGroupId")) {
+          bru.runner.skipRequest();
+        }
+    - type: tests
+      code: |-
+        test("status 201", function () {
+          expect(res.status).to.equal(201);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Przygotowanie Z2: B zapisuje się na zajęcia nachodzące na `group1`. Pomijane, jeśli w danych z USOS nie ma takiej grupy.

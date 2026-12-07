@@ -1,0 +1,35 @@
+info:
+  name: "Edycja ogłoszenia"
+  type: http
+  seq: 10
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/posts/{{postAId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "targetGroupIds": ["{{group2Id}}"],
+        "description": "Zmieniony opis"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () {
+          expect(res.status).to.equal(200);
+        });
+        test("opis zmieniony", function () {
+          expect(res.body.description).to.equal("Zmieniony opis");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Edycja grup docelowych i opisu (tylko aktywne ogłoszenia).

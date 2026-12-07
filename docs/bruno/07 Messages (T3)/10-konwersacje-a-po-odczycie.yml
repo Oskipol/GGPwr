@@ -1,0 +1,29 @@
+info:
+  name: "Konwersacje A (po odczycie)"
+  type: http
+  seq: 10
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/messages/conversations"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () {
+          expect(res.status).to.equal(200);
+        });
+        test("brak nieprzeczytanych", function () {
+          var c = res.body.find(function (x) { return x.postId == bru.getVar("postAId"); });
+          expect(c.unreadCount).to.equal(0);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Po odczycie licznik nieprzeczytanych wynosi 0.

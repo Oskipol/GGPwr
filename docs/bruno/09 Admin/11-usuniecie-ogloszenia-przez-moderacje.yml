@@ -1,0 +1,25 @@
+info:
+  name: "Usunięcie ogłoszenia przez moderację"
+  type: http
+  seq: 11
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/admin/posts/{{postA2Id}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("ogłoszenie usunięte", function () {
+          expect(res.status).to.be.within(200, 299);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Miękkie usunięcie (`is_active = false`) i anulowanie otwartych wymian.

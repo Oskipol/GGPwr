@@ -1,0 +1,36 @@
+info:
+  name: "Login B"
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/auth/login"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "{{emailB}}",
+        "password": "{{password}}"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("zalogowano jako B", function () {
+          expect(res.status).to.equal(200);
+        });
+        test("zwraca dane użytkownika", function () {
+          expect(res.body.email).to.equal(bru.getEnvVar("emailB"));
+        });
+        bru.setVar("userBId", res.body.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Logowanie jako użytkownik **B**. Backend ustawia ciasteczko `access_token` (JWT), które Bruno dołącza do kolejnych requestów. Zmiana użytkownika = ponowny login.

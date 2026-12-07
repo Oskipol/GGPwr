@@ -1,0 +1,32 @@
+info:
+  name: "Zapis A do group1"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/enrollments"
+  body:
+    type: json
+    data: |-
+      {
+        "classGroupId": "{{group1Id}}"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 201", function () {
+          expect(res.status).to.equal(201);
+        });
+        bru.setVar("enrollmentAId", res.body.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Student A deklaruje, że chodzi do `group1`.

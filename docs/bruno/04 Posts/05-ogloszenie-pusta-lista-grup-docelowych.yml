@@ -1,0 +1,32 @@
+info:
+  name: "Ogłoszenie – pusta lista grup docelowych"
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/posts"
+  body:
+    type: json
+    data: |-
+      {
+        "offeredGroupId": "{{group1Id}}",
+        "targetGroupIds": []
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 400", function () {
+          expect(res.status).to.equal(400);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Walidacja DTO:** `[MinLength(1), MaxLength(10)]` na `targetGroupIds`.

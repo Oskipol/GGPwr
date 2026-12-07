@@ -1,0 +1,34 @@
+info:
+  name: "Utwórz ogłoszenie B (odwrotne)"
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/posts"
+  body:
+    type: json
+    data: |-
+      {
+        "offeredGroupId": "{{group2Id}}",
+        "targetGroupIds": ["{{group1Id}}"],
+        "description": "Oddam group2, chcę group1"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 201", function () {
+          expect(res.status).to.equal(201);
+        });
+        bru.setVar("postBId", res.body.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  B wystawia ogłoszenie odwrotne do ogłoszenia A.

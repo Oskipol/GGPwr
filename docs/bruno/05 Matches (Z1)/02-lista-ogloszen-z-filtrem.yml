@@ -1,0 +1,28 @@
+info:
+  name: "Lista ogłoszeń z filtrem"
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/posts?courseId={{courseId}}&page=1&pageSize=10"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () {
+          expect(res.status).to.equal(200);
+        });
+        test("B widzi ogłoszenie A", function () {
+          expect(res.body.items.some(function (p) { return p.id == bru.getVar("postAId"); })).to.be.true;
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Filtrowanie i stronicowanie ogłoszeń (kurs, typ zajęć, dzień). Własne ogłoszenia są pomijane.

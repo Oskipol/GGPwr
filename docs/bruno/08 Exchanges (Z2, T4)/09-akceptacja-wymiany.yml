@@ -1,0 +1,28 @@
+info:
+  name: "Akceptacja wymiany"
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/exchanges/{{exchangeId}}/accept?confirmCollision=true"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () {
+          expect(res.status).to.equal(200);
+        });
+        test("status Accepted", function () {
+          expect(res.body.status).to.equal("Accepted");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Autor akceptuje propozycję; ogłoszenie przechodzi w stan `Reserved`.

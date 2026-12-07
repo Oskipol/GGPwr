@@ -1,0 +1,28 @@
+info:
+  name: "Lista użytkowników"
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/admin/users?search=1000&page=1&pageSize=20"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () {
+          expect(res.status).to.equal(200);
+        });
+        test("są użytkownicy testowi", function () {
+          expect(res.body.items.length).to.be.at.least(3);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Wyszukiwanie i stronicowanie użytkowników.

@@ -1,0 +1,45 @@
+info:
+  name: "Grupy kursu"
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/courses/{{courseId}}/groups"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () {
+          expect(res.status).to.equal(200);
+        });
+        // Para grup tego samego typu (np. dwa laboratoria) – na nich testujemy wymianę.
+        var byType = {};
+        res.body.forEach(function (g) { (byType[g.classType] = byType[g.classType] || []).push(g); });
+        var pair = Object.keys(byType).map(function (k) { return byType[k]; })
+          .find(function (list) { return list.length >= 2; });
+        test("istnieją 2 grupy tego samego typu", function () {
+          expect(pair).to.not.be.undefined;
+        });
+        if (pair) {
+          bru.setVar("group1Id", pair[0].id);
+          bru.setVar("group2Id", pair[1].id);
+          // Grupa innego typu nachodząca czasowo na group1 – do pokazania kolizji (Z2).
+          var g1 = pair[0];
+          var clash = res.body.find(function (g) {
+            return g.classType !== g1.classType && g.dayOfWeek === g1.dayOfWeek &&
+              g.startTime < g1.endTime && g.endTime > g1.startTime &&
+              (g.weekParity === "All" || g1.weekParity === "All" || g.weekParity === g1.weekParity);
+          });
+          bru.setVar("collisionGroupId", clash ? clash.id : "");
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Lista grup zajęciowych kursu. Skrypt zapamiętuje dwie grupy tego samego typu (`group1Id`, `group2Id`) oraz – jeśli istnieje – grupę kolidującą czasowo (`collisionGroupId`).
