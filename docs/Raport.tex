@@ -377,7 +377,7 @@ WB.17 (wymiany grupowe) i WB.18 (szyfrowanie wiadomości).
     \caption{#3}
   \end{figure}}
 
-\section{Etap 3 -- implementacja bazy danych i backendu}
+\section*{Etap 3 - implementacja bazy danych i backendu}
 
 Backend aplikacji GG PWr to osobna aplikacja REST API, która realizuje
 wszystkie transakcje i~zapytania zaplanowane w~poprzednich etapach.
@@ -385,7 +385,7 @@ Kod znajduje się w~katalogu \texttt{backend/GGPwr.Api} repozytorium.
 Działanie API zostało sprawdzone kolekcją testów w~narzędziu Bruno
 (rozdział~\ref{sec:testy}) oraz udokumentowane w~standardzie OpenAPI.
 
-\subsection{Technologie}
+\subsection*{Technologie}
 
 \begin{tabularx}{\linewidth}{@{}l X@{}}
 \toprule
@@ -404,7 +404,7 @@ Testy API & Bruno (kolekcja w~\texttt{docs/bruno}) \\
 \bottomrule
 \end{tabularx}
 
-\subsection{Architektura}
+\subsection*{Architektura}
 
 Backend ma budowę warstwową. Każde żądanie przechodzi przez te same warstwy:
 
@@ -418,7 +418,7 @@ Backend ma budowę warstwową. Każde żądanie przechodzi przez te same warstwy
     Zwracają obiekt \texttt{Result} (sukces albo komunikat błędu z~kodem HTTP),
     dzięki czemu kontrolery nie zawierają logiki.
   \item \textbf{Warstwa danych} (\texttt{Data/AppDbContext.cs},
-    \texttt{Models/}) -- mapowanie encji na tabele oraz więzy integralności.
+    \texttt{Models/}) - mapowanie encji na tabele oraz więzy integralności.
 \end{enumerate}
 
 Dodatkowo działają: proces w~tle \texttt{ExpirationWorker}, hub SignalR
@@ -441,18 +441,18 @@ backend/GGPwr.Api/
 \end{lstlisting}
 
 
-\subsection{Implementacja bazy danych}
+\subsection*{Implementacja bazy danych}
 
 Implementacja odpowiada
-diagramowi ERD z~etapu~2: 8 tabel, relacje 1-n (np.\ \texttt{courses} --
-\texttt{class\_groups}) oraz n--n (\texttt{users} - \texttt{class\_groups}
+diagramowi ERD z~etapu~2: 8 tabel, relacje 1-n (np.\ \texttt{courses} -
+\texttt{class\_groups}) oraz n-n (\texttt{users} - \texttt{class\_groups}
 przez \texttt{enrollments}, \texttt{posts} - \texttt{class\_groups} przez
 \texttt{post\_target\_groups}). Tabele mają pola audytowe
 \texttt{created\_at} i~\texttt{updated\_at} (domyślnie \texttt{now()}),
 a~\texttt{users}, \texttt{courses}, \texttt{class\_groups} i~\texttt{posts}
 także \texttt{is\_active} (miękkie usuwanie).
 
-\subsection{Lista endpointów}
+\subsection*{Lista endpointów}
 
 Wszystkie endpointy poza rejestracją i~logowaniem wymagają zalogowania.
 Kolumna \emph{Rola} podaje minimalne uprawnienia.
@@ -463,29 +463,29 @@ Kolumna \emph{Rola} podaje minimalne uprawnienia.
 Metoda & Ścieżka & Rola & Opis \\
 \midrule
 \endhead
-\multicolumn{4}{@{}l}{\textbf{Auth} -- \texttt{/api/auth}} \\
-POST & \texttt{/register} & -- & rejestracja konta (T1) \\
-GET & \texttt{/verify?token=} & -- & potwierdzenie adresu e-mail (T1) \\
-POST & \texttt{/resend-verification} & -- & ponowne wysłanie linku weryfikacyjnego \\
-POST & \texttt{/login} & -- & logowanie, ustawia ciasteczko z~JWT \\
-POST & \texttt{/google-login} & -- & logowanie kontem Google (domena PWr) \\
-POST & \texttt{/logout} & -- & wylogowanie \\
+\multicolumn{4}{@{}l}{\textbf{Auth} - \texttt{/api/auth}} \\
+POST & \texttt{/register} & - & rejestracja konta (T1) \\
+GET & \texttt{/verify?token=} & - & potwierdzenie adresu e-mail (T1) \\
+POST & \texttt{/resend-verification} & - & ponowne wysłanie linku weryfikacyjnego \\
+POST & \texttt{/login} & - & logowanie, ustawia ciasteczko z~JWT \\
+POST & \texttt{/google-login} & - & logowanie kontem Google (domena PWr) \\
+POST & \texttt{/logout} & - & wylogowanie \\
 GET & \texttt{/me} & Student & dane zalogowanego użytkownika \\
-POST & \texttt{/forget-password} & -- & wysłanie linku do resetu hasła \\
-POST & \texttt{/reset-password} & -- & ustawienie nowego hasła \\
+POST & \texttt{/forget-password} & - & wysłanie linku do resetu hasła \\
+POST & \texttt{/reset-password} & - & ustawienie nowego hasła \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Courses} -- \texttt{/api/courses}} \\
+\multicolumn{4}{@{}l}{\textbf{Courses} - \texttt{/api/courses}} \\
 GET & \texttt{?search=} & Student & wyszukiwanie kursów po kodzie lub nazwie \\
 POST & \texttt{/import} & Student & import kursu i~grup z~USOS \\
 GET & \texttt{/\{id\}/groups} & Student & grupy zajęciowe kursu \\
 GET & \texttt{/\{id\}/ranking} & Student & ranking porzucanych grup (Z3) \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Enrollments} -- \texttt{/api/enrollments}} \\
+\multicolumn{4}{@{}l}{\textbf{Enrollments} - \texttt{/api/enrollments}} \\
 GET & \texttt{/me} & Student & plan zajęć studenta \\
 POST & \texttt{/} & Student & zapis do grupy \\
 DELETE & \texttt{/\{id\}} & Student & usunięcie zapisu \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Posts} -- \texttt{/api/posts}} \\
+\multicolumn{4}{@{}l}{\textbf{Posts} - \texttt{/api/posts}} \\
 POST & \texttt{/} & Student & dodanie ogłoszenia (T2) \\
 GET & \texttt{?courseId=\&classType=\&day=} & Student & lista ogłoszeń z~filtrami i~stronicowaniem \\
 GET & \texttt{/\{id\}} & Student & szczegóły ogłoszenia \\
@@ -494,7 +494,7 @@ PUT & \texttt{/\{id\}} & Student & edycja ogłoszenia \\
 DELETE & \texttt{/\{id\}} & Student & usunięcie ogłoszenia \\
 GET & \texttt{/\{id\}/matches} & Student & pasujące ogłoszenia (Z1) \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Exchanges} -- \texttt{/api/exchanges}} \\
+\multicolumn{4}{@{}l}{\textbf{Exchanges} - \texttt{/api/exchanges}} \\
 POST & \texttt{/} & Student & propozycja wymiany, kontrola kolizji (Z2) \\
 POST & \texttt{/\{id\}/accept} & Student & akceptacja przez autora (Z2) \\
 POST & \texttt{/\{id\}/reject} & Student & odrzucenie propozycji \\
@@ -503,13 +503,13 @@ POST & \texttt{/\{id\}/complete} & Student & zakończenie wymiany (T4) \\
 GET & \texttt{/me} & Student & moje wymiany \\
 GET & \texttt{/\{id\}/request} & Student & dane do wniosku o zmianę grupy \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Messages} -- \texttt{/api/messages}} \\
+\multicolumn{4}{@{}l}{\textbf{Messages} - \texttt{/api/messages}} \\
 POST & \texttt{/} & Student & wysłanie wiadomości (T3) \\
 GET & \texttt{/\{postId\}/history} & Student & historia rozmowy \\
 POST & \texttt{/read} & Student & oznaczenie jako przeczytane (T3) \\
 GET & \texttt{/conversations} & Student & lista rozmów z~licznikiem nieprzeczytanych \\
 \midrule
-\multicolumn{4}{@{}l}{\textbf{Admin} -- \texttt{/api/admin}} \\
+\multicolumn{4}{@{}l}{\textbf{Admin} - \texttt{/api/admin}} \\
 GET & \texttt{/users} & Moderator & lista użytkowników z~wyszukiwaniem \\
 POST & \texttt{/users/\{id\}/ban} & Moderator & zablokowanie konta \\
 POST & \texttt{/users/\{id\}/unban} & Moderator & odblokowanie konta \\
@@ -519,7 +519,7 @@ DELETE & \texttt{/posts/\{id\}} & Moderator & usunięcie ogłoszenia (moderacja)
 \end{longtable}
 }
 
-\subsection{Realizacja transakcji i zapytań}
+\subsection*{Realizacja transakcji i zapytań}
 
 Każda transakcja i~zapytanie zaawansowane z~etapu~2 ma swój endpoint
 i~metodę w~serwisie.
@@ -541,7 +541,7 @@ Z3 Ranking & \texttt{GET /api/courses/\{id\}/ranking} & \texttt{CoursesService}\
 }
 .
 
-\subsection{Walidacja}
+\subsection*{Walidacja}
 
 Dane są sprawdzane na trzech poziomach. Błąd zwraca odpowiedni kod HTTP
 i~komunikat w~formacie \texttt{\{"message": "..."\}}.
@@ -553,7 +553,7 @@ kontrolera; błąd daje kod 400.
   \item rejestracja: poprawny e-mail, hasło min.\ 8 znaków, imię i~nazwisko maks.\ 50 znaków,
   \item ogłoszenie: od 1 do 10 grup docelowych, opis maks.\ 1000 znaków,
   \item wiadomość: treść wymagana, maks.\ 2000 znaków,
-  \item filtry: dzień tygodnia 1--7, rozmiar strony 1--50, numer strony $\geq 1$.
+  \item filtry: dzień tygodnia 1-7, rozmiar strony 1-50, numer strony $\geq 1$.
 \end{itemize}
 
 \paragraph{2. Reguły biznesowe (serwisy).}
@@ -571,7 +571,7 @@ kontrolera; błąd daje kod 400.
 \end{itemize}
 
 \paragraph{3. Więzy w bazie danych.}
-Ostatnia linia obrony -- działają nawet przy błędzie w~kodzie aplikacji.
+Ostatnia linia obrony - działają nawet przy błędzie w~kodzie aplikacji.
 
 {\small
 \begin{longtable}{@{}p{3.6cm} p{12.8cm}@{}}
@@ -591,7 +591,7 @@ Rodzaj & Więzy \\
 \texttt{UNIQUE} częściowy & \texttt{posts}: jedno aktywne ogłoszenie autora dla danej grupy \\
  & \texttt{exchanges}: jedna otwarta (\texttt{Proposed}/\texttt{Accepted}) wymiana na ogłoszenie \\
 \texttt{NOT NULL}, długości & wymagane kolumny i~limity długości (np.\ \texttt{student\_number} 6 znaków) \\
-Klucze obce & \texttt{ON DELETE RESTRICT} -- nie można usunąć danych, do których istnieją odwołania \\
+Klucze obce & \texttt{ON DELETE RESTRICT} - nie można usunąć danych, do których istnieją odwołania \\
 \bottomrule
 \end{longtable}
 }
@@ -600,11 +600,11 @@ Klucze obce & \texttt{ON DELETE RESTRICT} -- nie można usunąć danych, do któ
 
 \begin{itemize}[itemsep=3pt, parsep=0pt]
   \item \textbf{Hasła} są przechowywane wyłącznie jako skrót (\texttt{PasswordHasher}
-    z~ASP.NET Core Identity, PBKDF2 z~solą) -- WNF.02.
+    z~ASP.NET Core Identity, PBKDF2 z~solą) - WNF.02.
   \item \textbf{Token JWT} (ważny 7 dni) trafia do ciasteczka \texttt{HttpOnly},
     \texttt{Secure}, \texttt{SameSite=Strict}, więc nie jest dostępny dla skryptów na stronie.
   \item Przy każdym żądaniu backend sprawdza w~bazie, czy konto jest aktywne i~czy
-    rola się nie zmieniła -- zbanowanie działa natychmiast.
+    rola się nie zmieniła - zbanowanie działa natychmiast.
   \item Linki weryfikacyjne i~resetu hasła są podpisane i~mają ograniczony czas ważności
     (24~h i~1~h).
   \item \textbf{Współbieżność:} T2 i~T4 blokują wiersze poleceniem
@@ -615,12 +615,12 @@ Klucze obce & \texttt{ON DELETE RESTRICT} -- nie można usunąć danych, do któ
 \subsection{Integracje i procesy w tle}
 
 \begin{itemize}[itemsep=3pt, parsep=0pt]
-  \item \textbf{USOS API} -- import kursu: aktualny semestr, kurs, jednostki zajęć,
+  \item \textbf{USOS API} - import kursu: aktualny semestr, kurs, jednostki zajęć,
     grupy z~prowadzącymi i~terminy z~planu zajęć. Niedostępność USOS daje kod 502.
-  \item \textbf{SMTP} -- maile z~linkiem weryfikacyjnym i~linkiem do resetu hasła.
-  \item \textbf{Google} -- logowanie kontem Google tylko z~domeny \texttt{student.pwr.edu.pl}.
-  \item \textbf{SignalR} -- nowa wiadomość jest wysyłana do odbiorcy na żywo (WNF.04).
-  \item \textbf{ExpirationWorker} -- co 10 minut: wygasza propozycje wymian bez decyzji
+  \item \textbf{SMTP} - maile z~linkiem weryfikacyjnym i~linkiem do resetu hasła.
+  \item \textbf{Google} - logowanie kontem Google tylko z~domeny \texttt{student.pwr.edu.pl}.
+  \item \textbf{SignalR} - nowa wiadomość jest wysyłana do odbiorcy na żywo (WNF.04).
+  \item \textbf{ExpirationWorker} - co 10 minut: wygasza propozycje wymian bez decyzji
     po 48~h, ogłoszenia po 14 dniach (WF.07) i~usuwa konta niepotwierdzone przez 7 dni.
 \end{itemize}
 
@@ -654,13 +654,13 @@ Folder & Requesty & Co sprawdza \\
 \paragraph{Wynik.}
 Pełny przebieg kolekcji na czystej bazie danych: \textbf{79 requestów, z~czego 77
 zaliczonych i~2 pominięte, 115 z~115 testów zaliczonych}. Pominięte requesty to pokaz
-kolizji Z2 -- wykonują się tylko wtedy, gdy w~danych z~USOS istnieje grupa nachodząca
+kolizji Z2 - wykonują się tylko wtedy, gdy w~danych z~USOS istnieje grupa nachodząca
 czasowo na wymienianą (wszystkie grupy projektowe kursu są we wtorki 15:15 lub 17:05,
 w~różnych tygodniach). Logika Z2 działa także przy zwykłej propozycji wymiany.
 
 \zrzut{bruno_runner.png}{0.9}{Podsumowanie przebiegu kolekcji (raport HTML z~Bruno CLI)}
-\zrzut{bruno_z1.png}{0.8}{Z1 -- odpowiedź endpointu dopasowań: do ogłoszenia B pasuje ogłoszenie A}
-\zrzut{bruno_walidacja.png}{0.8}{Przykład walidacji -- zamiana grupy na nią samą odrzucona kodem 400}
+\zrzut{bruno_z1.png}{0.8}{Z1 - odpowiedź endpointu dopasowań: do ogłoszenia B pasuje ogłoszenie A}
+\zrzut{bruno_walidacja.png}{0.8}{Przykład walidacji - zamiana grupy na nią samą odrzucona kodem 400}
 
 Uruchomienie testów opisuje plik \texttt{docs/bruno/README.md}. Cały przebieg można też
 wykonać z~terminala skryptem \texttt{docs/bruno/run-tests.ps1}.
@@ -668,14 +668,14 @@ wykonać z~terminala skryptem \texttt{docs/bruno/run-tests.ps1}.
 \subsection{Zmiany względem etapu 2}
 
 \begin{itemize}[itemsep=3pt, parsep=0pt]
-  \item \textbf{MFA} -- w~tabeli \texttt{users} jest kolumna \texttt{mfa\_secret}, ale
+  \item \textbf{MFA} - w~tabeli \texttt{users} jest kolumna \texttt{mfa\_secret}, ale
     logowanie dwuskładnikowe nie zostało zaimplementowane (WB.10 poza zakresem).
-  \item \textbf{Haszowanie haseł} -- zamiast Argon2 (przykład T1) użyto wbudowanego
+  \item \textbf{Haszowanie haseł} - zamiast Argon2 (przykład T1) użyto wbudowanego
     \texttt{PasswordHasher} (PBKDF2).
-  \item \textbf{Widoki i~procedury} -- baza nie zawiera widoków ani procedur
+  \item \textbf{Widoki i~procedury} - baza nie zawiera widoków ani procedur
     składowanych; zapytania są w~serwisach backendu. % TODO: ustalić z prowadzącym
-  \item \textbf{Sentry} -- nie jest podłączone w~obecnej wersji backendu. % TODO: potwierdzić
-  \item \textbf{Blokada konta} -- kolumny \texttt{failed\_login\_count} i~\texttt{locked\_until}
+  \item \textbf{Sentry} - nie jest podłączone w~obecnej wersji backendu. % TODO: potwierdzić
+  \item \textbf{Blokada konta} - kolumny \texttt{failed\_login\_count} i~\texttt{locked\_until}
     istnieją, ale blokada po nieudanych logowaniach nie jest jeszcze aktywna.
 \end{itemize}
 
