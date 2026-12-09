@@ -1,0 +1,40 @@
+info:
+  name: 'Z2 – propozycja z kolizją w planie'
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: '{{baseUrl}}/api/exchanges'
+  body:
+    type: json
+    data: |-
+      {
+        "postId": "{{postAId}}",
+        "responderGroupId": "{{group2Id}}"
+      }
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        if (!bru.getVar("collisionGroupId")) {
+          bru.runner.skipRequest();
+        }
+    - type: tests
+      code: |-
+        test("status 409", function () {
+          expect(res.status).to.equal(409);
+        });
+        test("Z2: wykryto kolizję w planie", function () {
+          expect(res.body.code).to.equal("collision");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Z2 – zapytanie zaawansowane (porównanie przedziałów czasu):** sprawdza, czy nowa grupa nie nachodzi na inne zajęcia studenta. Bez `confirmCollision` zwraca 409.

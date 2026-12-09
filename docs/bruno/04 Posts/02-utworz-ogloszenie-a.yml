@@ -1,0 +1,37 @@
+info:
+  name: 'Utwórz ogłoszenie A'
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: '{{baseUrl}}/api/posts'
+  body:
+    type: json
+    data: |-
+      {
+        "offeredGroupId": "{{group1Id}}",
+        "targetGroupIds": ["{{group2Id}}"],
+        "description": "Oddam group1, chcę group2"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 201", function () {
+          expect(res.status).to.equal(201);
+        });
+        test("ogłoszenie aktywne", function () {
+          expect(res.body.status).to.equal("Active");
+        });
+        bru.setVar("postAId", res.body.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **T2 – dodanie ogłoszenia.** A oddaje `group1` i chce `group2`. Transakcja z blokadą `SELECT ... FOR UPDATE` na użytkowniku.

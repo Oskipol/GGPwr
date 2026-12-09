@@ -1,0 +1,28 @@
+info:
+  name: 'Historia rozmowy'
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: '{{baseUrl}}/api/messages/{{postAId}}/history?receiverId={{userBId}}'
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () {
+          expect(res.status).to.equal(200);
+        });
+        test("rozmowa ma 2 wiadomości", function () {
+          expect(res.body.length).to.equal(2);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Historia wiadomości w ramach ogłoszenia, posortowana po dacie.

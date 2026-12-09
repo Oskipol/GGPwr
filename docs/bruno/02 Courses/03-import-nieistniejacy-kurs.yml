@@ -1,0 +1,31 @@
+info:
+  name: 'Import – nieistniejący kurs'
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: '{{baseUrl}}/api/courses/import'
+  body:
+    type: json
+    data: |-
+      {
+        "code": "XXX999NIEISTNIEJE"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("kursu nie ma w USOS", function () {
+          expect(res.status).to.equal(404);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Obsługa błędu z zewnętrznego API: kurs nieznaleziony w USOS.

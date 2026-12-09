@@ -1,0 +1,35 @@
+info:
+  name: 'Import kursu z USOS'
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: '{{baseUrl}}/api/courses/import'
+  body:
+    type: json
+    data: |-
+      {
+        "code": "{{courseCode}}"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("kurs zaimportowany z USOS", function () {
+          expect(res.status).to.equal(200);
+        });
+        test("zwraca kurs", function () {
+          expect(res.body.code).to.equal(bru.getEnvVar("courseCode"));
+        });
+        bru.setVar("courseId", res.body.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Integracja z zewnętrznym API **USOS**: pobiera kurs i jego grupy zajęciowe do bazy. Kod kursu ustawiasz w environmencie (`courseCode`).

@@ -1,0 +1,28 @@
+info:
+  name: 'Szczegóły ogłoszenia'
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: '{{baseUrl}}/api/posts/{{postAId}}'
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () {
+          expect(res.status).to.equal(200);
+        });
+        test("to ogłoszenie A", function () {
+          expect(res.body.id).to.equal(bru.getVar("postAId"));
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Szczegóły ogłoszenia razem z grupą oferowaną i docelowymi.

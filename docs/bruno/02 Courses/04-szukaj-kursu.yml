@@ -1,0 +1,28 @@
+info:
+  name: 'Szukaj kursu'
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: '{{baseUrl}}/api/courses?search={{courseCode}}'
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () {
+          expect(res.status).to.equal(200);
+        });
+        test("znaleziono zaimportowany kurs", function () {
+          expect(res.body.some(function (c) { return c.id == bru.getVar("courseId"); })).to.be.true;
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Wyszukiwanie po kodzie lub nazwie (ILIKE), max 10 wyników.

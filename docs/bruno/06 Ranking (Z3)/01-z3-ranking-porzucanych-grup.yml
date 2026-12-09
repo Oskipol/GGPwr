@@ -1,0 +1,31 @@
+info:
+  name: 'Z3 – ranking porzucanych grup'
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: '{{baseUrl}}/api/courses/{{courseId}}/ranking'
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () {
+          expect(res.status).to.equal(200);
+        });
+        test("Z3: ranking nie jest pusty", function () {
+          expect(res.body.length).to.be.above(0);
+        });
+        test("pierwsze miejsce ma place = 1", function () {
+          expect(res.body.some(function (r) { return r.place === 1; })).to.be.true;
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Z3 – zapytanie zaawansowane:** `COUNT` + `GROUP BY` + funkcja okna `RANK() OVER (PARTITION BY ...)`. Liczy aktywne ogłoszenia, więc musi być wykonane przed zakończeniem wymiany.

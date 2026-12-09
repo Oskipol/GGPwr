@@ -1,0 +1,31 @@
+info:
+  name: 'Zapis – ta sama grupa ponownie'
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: '{{baseUrl}}/api/enrollments'
+  body:
+    type: json
+    data: |-
+      {
+        "classGroupId": "{{group1Id}}"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("już zapisany do tej grupy", function () {
+          expect(res.status).to.equal(409);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Walidacja:** UNIQUE (`user_id`, `class_group_id`).

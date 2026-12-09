@@ -1,0 +1,20 @@
+name: Local
+variables:
+  - name: baseUrl
+    value: https://localhost:7135
+    description: ''
+  - name: courseCode
+    value: W04ISA-SI0024G
+    description: Kod kursu z USOS z bieżącego semestru (musi mieć co najmniej 2 grupy tego samego typu)
+  - name: emailA
+    value: 100001@student.pwr.edu.pl
+    description: ''
+  - name: emailB
+    value: 100002@student.pwr.edu.pl
+    description: ''
+  - name: emailAdmin
+    value: 100003@student.pwr.edu.pl
+    description: ''
+  - name: password
+    value: Haslo1234!
+    description: Hasło testowe wszystkich kont testowych (tylko lokalnie)

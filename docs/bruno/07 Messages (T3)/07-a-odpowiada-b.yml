@@ -1,0 +1,33 @@
+info:
+  name: 'A odpowiada B'
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: '{{baseUrl}}/api/messages'
+  body:
+    type: json
+    data: |-
+      {
+        "postId": "{{postAId}}",
+        "receiverId": "{{userBId}}",
+        "content": "Tak, aktualne!"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("odpowiedź wysłana", function () {
+          expect(res.status).to.be.within(200, 299);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  Autor może odpowiadać tylko osobom, które już do niego napisały.
