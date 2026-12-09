@@ -1,11 +1,11 @@
 info:
-  name: "Ogłoszenie – zamiana na tę samą grupę"
+  name: 'Ogłoszenie – zamiana na tę samą grupę'
   type: http
   seq: 4
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/posts"
+  url: '{{baseUrl}}/api/posts'
   body:
     type: json
     data: |-

@@ -1,11 +1,11 @@
 info:
-  name: "Zakończenie – ponownie"
+  name: 'Zakończenie – ponownie'
   type: http
   seq: 13
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/exchanges/{{exchangeId}}/complete"
+  url: '{{baseUrl}}/api/exchanges/{{exchangeId}}/complete'
 
 runtime:
   scripts:

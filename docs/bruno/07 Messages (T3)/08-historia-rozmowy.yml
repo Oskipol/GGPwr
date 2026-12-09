@@ -1,11 +1,11 @@
 info:
-  name: "Historia rozmowy"
+  name: 'Historia rozmowy'
   type: http
   seq: 8
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/messages/{{postAId}}/history?receiverId={{userBId}}"
+  url: '{{baseUrl}}/api/messages/{{postAId}}/history?receiverId={{userBId}}'
 
 runtime:
   scripts:

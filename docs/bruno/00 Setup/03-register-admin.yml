@@ -1,11 +1,11 @@
 info:
-  name: "Register Admin"
+  name: 'Register Admin'
   type: http
   seq: 3
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/auth/register"
+  url: '{{baseUrl}}/api/auth/register'
   body:
     type: json
     data: |-

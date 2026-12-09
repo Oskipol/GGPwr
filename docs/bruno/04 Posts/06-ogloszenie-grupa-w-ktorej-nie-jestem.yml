@@ -1,11 +1,11 @@
 info:
-  name: "Ogłoszenie – grupa, w której nie jestem"
+  name: 'Ogłoszenie – grupa, w której nie jestem'
   type: http
   seq: 6
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/posts"
+  url: '{{baseUrl}}/api/posts'
   body:
     type: json
     data: |-

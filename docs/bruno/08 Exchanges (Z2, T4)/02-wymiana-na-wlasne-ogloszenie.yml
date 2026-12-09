@@ -1,11 +1,11 @@
 info:
-  name: "Wymiana – na własne ogłoszenie"
+  name: 'Wymiana – na własne ogłoszenie'
   type: http
   seq: 2
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/exchanges"
+  url: '{{baseUrl}}/api/exchanges'
   body:
     type: json
     data: |-

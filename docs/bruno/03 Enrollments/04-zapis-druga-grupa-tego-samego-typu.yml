@@ -1,11 +1,11 @@
 info:
-  name: "Zapis – druga grupa tego samego typu"
+  name: 'Zapis – druga grupa tego samego typu'
   type: http
   seq: 4
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/enrollments"
+  url: '{{baseUrl}}/api/enrollments'
   body:
     type: json
     data: |-

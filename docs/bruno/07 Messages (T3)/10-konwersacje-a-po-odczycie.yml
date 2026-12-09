@@ -1,11 +1,11 @@
 info:
-  name: "Konwersacje A (po odczycie)"
+  name: 'Konwersacje A (po odczycie)'
   type: http
   seq: 10
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/messages/conversations"
+  url: '{{baseUrl}}/api/messages/conversations'
 
 runtime:
   scripts:

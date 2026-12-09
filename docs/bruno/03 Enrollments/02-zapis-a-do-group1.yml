@@ -1,11 +1,11 @@
 info:
-  name: "Zapis A do group1"
+  name: 'Zapis A do group1'
   type: http
   seq: 2
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/enrollments"
+  url: '{{baseUrl}}/api/enrollments'
   body:
     type: json
     data: |-

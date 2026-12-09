@@ -1,11 +1,11 @@
 info:
-  name: "Oznacz jako przeczytane"
+  name: 'Oznacz jako przeczytane'
   type: http
   seq: 9
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/messages/read"
+  url: '{{baseUrl}}/api/messages/read'
   body:
     type: json
     data: |-

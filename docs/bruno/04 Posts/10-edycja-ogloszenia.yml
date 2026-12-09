@@ -1,11 +1,11 @@
 info:
-  name: "Edycja ogłoszenia"
+  name: 'Edycja ogłoszenia'
   type: http
   seq: 10
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/posts/{{postAId}}"
+  url: '{{baseUrl}}/api/posts/{{postAId}}'
   body:
     type: json
     data: |-

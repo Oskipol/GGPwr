@@ -1,11 +1,11 @@
 info:
-  name: "Ogłoszenie – duplikat"
+  name: 'Ogłoszenie – duplikat'
   type: http
   seq: 3
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/posts"
+  url: '{{baseUrl}}/api/posts'
   body:
     type: json
     data: |-

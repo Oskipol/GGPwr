@@ -1,11 +1,11 @@
 info:
-  name: "B pisze do autora ogłoszenia A"
+  name: 'B pisze do autora ogłoszenia A'
   type: http
   seq: 2
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/messages"
+  url: '{{baseUrl}}/api/messages'
   body:
     type: json
     data: |-

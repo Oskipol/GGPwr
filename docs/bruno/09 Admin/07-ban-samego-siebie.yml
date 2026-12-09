@@ -1,11 +1,11 @@
 info:
-  name: "Ban – samego siebie"
+  name: 'Ban – samego siebie'
   type: http
   seq: 7
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/admin/users/{{adminId}}/ban"
+  url: '{{baseUrl}}/api/admin/users/{{adminId}}/ban'
 
 runtime:
   scripts:

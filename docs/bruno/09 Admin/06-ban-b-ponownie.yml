@@ -1,11 +1,11 @@
 info:
-  name: "Ban B – ponownie"
+  name: 'Ban B – ponownie'
   type: http
   seq: 6
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/admin/users/{{userBId}}/ban"
+  url: '{{baseUrl}}/api/admin/users/{{userBId}}/ban'
 
 runtime:
   scripts:

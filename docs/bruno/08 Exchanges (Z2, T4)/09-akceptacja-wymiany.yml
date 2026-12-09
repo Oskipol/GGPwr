@@ -1,11 +1,11 @@
 info:
-  name: "Akceptacja wymiany"
+  name: 'Akceptacja wymiany'
   type: http
   seq: 9
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/exchanges/{{exchangeId}}/accept?confirmCollision=true"
+  url: '{{baseUrl}}/api/exchanges/{{exchangeId}}/accept?confirmCollision=true'
 
 runtime:
   scripts:

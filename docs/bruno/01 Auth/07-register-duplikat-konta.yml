@@ -1,11 +1,11 @@
 info:
-  name: "Register – duplikat konta"
+  name: 'Register – duplikat konta'
   type: http
   seq: 7
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/auth/register"
+  url: '{{baseUrl}}/api/auth/register'
   body:
     type: json
     data: |-

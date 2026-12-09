@@ -1,11 +1,11 @@
 info:
-  name: "Zmiana roli B na Moderator"
+  name: 'Zmiana roli B na Moderator'
   type: http
   seq: 9
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/admin/users/{{userBId}}/role"
+  url: '{{baseUrl}}/api/admin/users/{{userBId}}/role'
   body:
     type: json
     data: |-

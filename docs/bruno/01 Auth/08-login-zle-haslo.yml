@@ -1,11 +1,11 @@
 info:
-  name: "Login – złe hasło"
+  name: 'Login – złe hasło'
   type: http
   seq: 8
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/auth/login"
+  url: '{{baseUrl}}/api/auth/login'
   body:
     type: json
     data: |-

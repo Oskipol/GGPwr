@@ -1,11 +1,11 @@
 info:
-  name: "Usunięcie ogłoszenia przez moderację"
+  name: 'Usunięcie ogłoszenia przez moderację'
   type: http
   seq: 11
 
 http:
   method: DELETE
-  url: "{{baseUrl}}/api/admin/posts/{{postA2Id}}"
+  url: '{{baseUrl}}/api/admin/posts/{{postA2Id}}'
 
 runtime:
   scripts:

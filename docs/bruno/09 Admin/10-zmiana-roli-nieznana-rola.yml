@@ -1,11 +1,11 @@
 info:
-  name: "Zmiana roli – nieznana rola"
+  name: 'Zmiana roli – nieznana rola'
   type: http
   seq: 10
 
 http:
   method: PUT
-  url: "{{baseUrl}}/api/admin/users/{{userBId}}/role"
+  url: '{{baseUrl}}/api/admin/users/{{userBId}}/role'
   body:
     type: json
     data: |-

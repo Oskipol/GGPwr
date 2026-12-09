@@ -1,11 +1,11 @@
 info:
-  name: "Import kursu z USOS"
+  name: 'Import kursu z USOS'
   type: http
   seq: 2
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/courses/import"
+  url: '{{baseUrl}}/api/courses/import'
   body:
     type: json
     data: |-

@@ -1,11 +1,11 @@
 info:
-  name: "Login Admin"
+  name: 'Login Admin'
   type: http
   seq: 3
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/auth/login"
+  url: '{{baseUrl}}/api/auth/login'
   body:
     type: json
     data: |-

@@ -1,11 +1,11 @@
 info:
-  name: "Import – nieistniejący kurs"
+  name: 'Import – nieistniejący kurs'
   type: http
   seq: 3
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/courses/import"
+  url: '{{baseUrl}}/api/courses/import'
   body:
     type: json
     data: |-

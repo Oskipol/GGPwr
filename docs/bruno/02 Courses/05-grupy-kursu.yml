@@ -1,11 +1,11 @@
 info:
-  name: "Grupy kursu"
+  name: 'Grupy kursu'
   type: http
   seq: 5
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/courses/{{courseId}}/groups"
+  url: '{{baseUrl}}/api/courses/{{courseId}}/groups'
 
 runtime:
   scripts:

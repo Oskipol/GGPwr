@@ -1,11 +1,11 @@
 info:
-  name: "Logout"
+  name: 'Logout'
   type: http
   seq: 10
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/auth/logout"
+  url: '{{baseUrl}}/api/auth/logout'
 
 runtime:
   scripts:

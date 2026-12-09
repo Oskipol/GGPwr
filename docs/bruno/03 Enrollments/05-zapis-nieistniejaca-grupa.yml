@@ -1,11 +1,11 @@
 info:
-  name: "Zapis – nieistniejąca grupa"
+  name: 'Zapis – nieistniejąca grupa'
   type: http
   seq: 5
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/enrollments"
+  url: '{{baseUrl}}/api/enrollments'
   body:
     type: json
     data: |-

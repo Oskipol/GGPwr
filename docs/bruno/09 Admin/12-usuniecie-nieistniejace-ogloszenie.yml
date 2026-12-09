@@ -1,11 +1,11 @@
 info:
-  name: "Usunięcie – nieistniejące ogłoszenie"
+  name: 'Usunięcie – nieistniejące ogłoszenie'
   type: http
   seq: 12
 
 http:
   method: DELETE
-  url: "{{baseUrl}}/api/admin/posts/999999"
+  url: '{{baseUrl}}/api/admin/posts/999999'
 
 runtime:
   scripts:

@@ -1,11 +1,11 @@
 info:
-  name: "Autor bez wskazania odbiorcy"
+  name: 'Autor bez wskazania odbiorcy'
   type: http
   seq: 5
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/messages"
+  url: '{{baseUrl}}/api/messages'
   body:
     type: json
     data: |-

@@ -1,11 +1,11 @@
 info:
-  name: "Wypisanie z grupy z aktywnym ogłoszeniem"
+  name: 'Wypisanie z grupy z aktywnym ogłoszeniem'
   type: http
   seq: 7
 
 http:
   method: DELETE
-  url: "{{baseUrl}}/api/enrollments/{{enrollmentAId}}"
+  url: '{{baseUrl}}/api/enrollments/{{enrollmentAId}}'
 
 runtime:
   scripts:

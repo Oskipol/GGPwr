@@ -1,11 +1,11 @@
 info:
-  name: "T4 – zakończenie wymiany"
+  name: 'T4 – zakończenie wymiany'
   type: http
   seq: 11
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/exchanges/{{exchangeId}}/complete"
+  url: '{{baseUrl}}/api/exchanges/{{exchangeId}}/complete'
 
 runtime:
   scripts:

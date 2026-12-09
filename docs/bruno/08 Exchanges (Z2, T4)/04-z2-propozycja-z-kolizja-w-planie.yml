@@ -1,11 +1,11 @@
 info:
-  name: "Z2 – propozycja z kolizją w planie"
+  name: 'Z2 – propozycja z kolizją w planie'
   type: http
   seq: 4
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/exchanges"
+  url: '{{baseUrl}}/api/exchanges'
   body:
     type: json
     data: |-

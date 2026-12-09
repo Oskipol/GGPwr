@@ -1,11 +1,11 @@
 info:
-  name: "A odpowiada B"
+  name: 'A odpowiada B'
   type: http
   seq: 7
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/messages"
+  url: '{{baseUrl}}/api/messages'
   body:
     type: json
     data: |-

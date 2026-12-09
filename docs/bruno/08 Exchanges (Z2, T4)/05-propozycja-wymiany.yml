@@ -1,11 +1,11 @@
 info:
-  name: "Propozycja wymiany"
+  name: 'Propozycja wymiany'
   type: http
   seq: 5
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/exchanges"
+  url: '{{baseUrl}}/api/exchanges'
   body:
     type: json
     data: |-

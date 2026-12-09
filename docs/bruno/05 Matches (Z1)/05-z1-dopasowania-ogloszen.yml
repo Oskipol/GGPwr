@@ -1,11 +1,11 @@
 info:
-  name: "Z1 – dopasowania ogłoszeń"
+  name: 'Z1 – dopasowania ogłoszeń'
   type: http
   seq: 5
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/posts/{{postBId}}/matches"
+  url: '{{baseUrl}}/api/posts/{{postBId}}/matches'
 
 runtime:
   scripts:

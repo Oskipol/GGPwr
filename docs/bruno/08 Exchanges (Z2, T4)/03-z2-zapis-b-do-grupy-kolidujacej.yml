@@ -1,11 +1,11 @@
 info:
-  name: "Z2 – zapis B do grupy kolidującej"
+  name: 'Z2 – zapis B do grupy kolidującej'
   type: http
   seq: 3
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/enrollments"
+  url: '{{baseUrl}}/api/enrollments'
   body:
     type: json
     data: |-
